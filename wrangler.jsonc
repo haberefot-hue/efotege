@@ -4,6 +4,8 @@
   "name": "efotege",
   "main": "src/giris.js",
   "compatibility_date": "2025-11-01",
+  // Cloudflare panelinden girilen değişkenler (GITHUB_CLIENT_ID) yayında silinmesin
+  "keep_vars": true,
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
