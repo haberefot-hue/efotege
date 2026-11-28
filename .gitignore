@@ -1,0 +1,8 @@
+.taste-skill/
+
+# Netlify yayında üretilen dosyalar (araclar/paylasim.mjs)
+/sergiler/
+/portfolyo/
+/dergiler/
+/sitemap.xml
+/robots.txt

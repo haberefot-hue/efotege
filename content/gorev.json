@@ -1,0 +1,377 @@
+{
+  "etiket": "#efotgorev",
+  "gorevler": [
+    {
+      "baslik": "Altın saat",
+      "aciklama": "Gün batımından önceki son saatte, alçak ve sıcak ışığın uzattığı gölgelerle bir kare çekin. Işığı arkanıza, yanınıza ve karşınıza alarak üç farklı deneme yapın.",
+      "baslangic": "2026-11-23",
+      "bitis": "2026-11-29",
+      "konu": "isik"
+    },
+    {
+      "baslik": "Tek renk",
+      "aciklama": "Kadrajı tek bir renk ve onun tonları üzerine kurun. Beyaz dengesiyle oynayarak rengi güçlendirin ya da yumuşatın.",
+      "baslangic": "2026-11-30",
+      "bitis": "2026-12-06",
+      "konu": "beyaz-dengesi"
+    },
+    {
+      "baslik": "Yağmurdan sonra",
+      "aciklama": "Islak kaldırımdaki yansımaları, su birikintilerini ve parlayan sokakları arayın. Ters bakış açısı için makineyi yere yaklaştırın.",
+      "baslangic": "2026-12-07",
+      "bitis": "2026-12-13",
+      "konu": "kompozisyon"
+    },
+    {
+      "baslik": "Pencere ışığı",
+      "aciklama": "Bir portreyi yalnızca pencereden gelen ışıkla çekin. Konuyu pencereye yaklaştırıp uzaklaştırarak ışığın nasıl değiştiğini görün.",
+      "baslangic": "2026-12-14",
+      "bitis": "2026-12-20",
+      "konu": "isik"
+    },
+    {
+      "baslik": "En uzun gece",
+      "aciklama": "Yılın en uzun gecesinde şehrin ışıklarını çekin. Tripod ya da sağlam bir yüzey kullanın, ISO'yu düşük tutun.",
+      "baslangic": "2026-12-21",
+      "bitis": "2026-12-27",
+      "konu": "hareket"
+    },
+    {
+      "baslik": "Bir yılın son karesi",
+      "aciklama": "Bu yılı tek bir kareyle anlatın. Ne çektiğiniz kadar neyi dışarıda bıraktığınız da önemli.",
+      "baslangic": "2026-12-28",
+      "bitis": "2027-01-03",
+      "konu": "kompozisyon"
+    },
+    {
+      "baslik": "Yeni yıl, yeni ışık",
+      "aciklama": "Yeni yılın ilk haftalarında bir gün doğumunu ya da ilk sabah ışığını kaydedin. Mavi saat ile altın saat arasındaki farkı yakalamaya çalışın.",
+      "baslangic": "2027-01-04",
+      "bitis": "2027-01-10",
+      "konu": "isik"
+    },
+    {
+      "baslik": "Silüet",
+      "aciklama": "Parlak bir arka plana karşı konunuzu yalnızca dış hattıyla gösterin. Ölçümü gökyüzünden alın.",
+      "baslangic": "2027-01-11",
+      "bitis": "2027-01-17",
+      "konu": "isik-olcumu"
+    },
+    {
+      "baslik": "Siyah-beyaz hafta",
+      "aciklama": "Bütün hafta yalnızca siyah-beyaz düşünün: renk yerine ton, doku ve kontrastla kurulan bir kare çekin.",
+      "baslangic": "2027-01-18",
+      "bitis": "2027-01-24",
+      "konu": "kompozisyon"
+    },
+    {
+      "baslik": "Kış dokuları",
+      "aciklama": "Yakından çekin: paslı demir, kabuk, buğulu cam, eski bir duvar. Yan ışık dokuyu ortaya çıkarır.",
+      "baslangic": "2027-01-25",
+      "bitis": "2027-01-31",
+      "konu": "isik"
+    },
+    {
+      "baslik": "Gölge oyunları",
+      "aciklama": "Konunuz gölgeler olsun. Sert ışığın düşürdüğü desenleri, insanların ve nesnelerin gölgelerini arayın.",
+      "baslangic": "2027-02-01",
+      "bitis": "2027-02-07",
+      "konu": "isik"
+    },
+    {
+      "baslik": "Sığ alan derinliği",
+      "aciklama": "Diyaframı sonuna kadar açın ve netliği tek bir ayrıntıya bırakın. Arka planın nasıl eridiğine dikkat edin.",
+      "baslangic": "2027-02-08",
+      "bitis": "2027-02-14",
+      "konu": "alan-derinligi"
+    },
+    {
+      "baslik": "Baştan sona net",
+      "aciklama": "Bu kez tersini yapın: Hiperfokal mesafeyle ön plandan ufka kadar her şeyi net tutan bir manzara ya da sokak karesi çekin.",
+      "baslangic": "2027-02-15",
+      "bitis": "2027-02-21",
+      "konu": "alan-derinligi"
+    },
+    {
+      "baslik": "Kampüs portreleri",
+      "aciklama": "Kampüste tanımadığınız birinden izin isteyip portresini çekin. Işığı ve arka planı siz seçin.",
+      "baslangic": "2027-02-22",
+      "bitis": "2027-02-28",
+      "konu": "isik"
+    },
+    {
+      "baslik": "Simetri",
+      "aciklama": "Mimaride, yansımada ya da doğada kusursuz bir simetri bulun ve kadrajın tam ortasına yerleştirin.",
+      "baslangic": "2027-03-01",
+      "bitis": "2027-03-07",
+      "konu": "kompozisyon"
+    },
+    {
+      "baslik": "Gece ve neon",
+      "aciklama": "Tabelaların, vitrinlerin ve sokak lambalarının renkli ışığında çekin. Beyaz dengesini otomatiğe bırakmayın.",
+      "baslangic": "2027-03-08",
+      "bitis": "2027-03-14",
+      "konu": "beyaz-dengesi"
+    },
+    {
+      "baslik": "Ekinoks: ışığın dengesi",
+      "aciklama": "Gece ile gündüzün eşitlendiği hafta, aynı yeri sabah ve akşam çekip iki kareyi yan yana koyun.",
+      "baslangic": "2027-03-15",
+      "bitis": "2027-03-21",
+      "konu": "isik"
+    },
+    {
+      "baslik": "Bahar renkleri",
+      "aciklama": "Baharın ilk çiçeklerini makro mesafeden çekin. Yumuşak ışık için bulutlu bir günü bekleyin.",
+      "baslangic": "2027-03-22",
+      "bitis": "2027-03-28",
+      "konu": "lensler"
+    },
+    {
+      "baslik": "Çerçeve içinde çerçeve",
+      "aciklama": "Bir kapı, pencere, kemer ya da gölge ile konunuzu kadrajın içinde ikinci kez çerçeveleyin.",
+      "baslangic": "2027-03-29",
+      "bitis": "2027-04-04",
+      "konu": "kompozisyon"
+    },
+    {
+      "baslik": "Hareketi çiz",
+      "aciklama": "Uzun pozlama ya da kaydırma ile hareketi tek bir karede iz olarak kaydedin: trafik, kalabalık, su ya da bir dansçı.",
+      "baslangic": "2027-04-05",
+      "bitis": "2027-04-11",
+      "konu": "hareket"
+    },
+    {
+      "baslik": "Donmuş an",
+      "aciklama": "Çok kısa bir enstantaneyle havadaki bir anı dondurun: sıçrayan su, zıplayan biri, kanat çırpan bir kuş.",
+      "baslangic": "2027-04-12",
+      "bitis": "2027-04-18",
+      "konu": "hareket"
+    },
+    {
+      "baslik": "Bir sokak, bir gün",
+      "aciklama": "Tek bir sokakta sabahtan akşama kadar birkaç kez çekim yapın. Işığın ve insanların değişimini bir seri olarak sunun.",
+      "baslangic": "2027-04-19",
+      "bitis": "2027-04-25",
+      "konu": "isik"
+    },
+    {
+      "baslik": "Öncü çizgiler",
+      "aciklama": "Yollar, korkuluklar, raylar ve gölgelerle izleyicinin gözünü konuya taşıyan bir kare kurun.",
+      "baslangic": "2027-04-26",
+      "bitis": "2027-05-02",
+      "konu": "kompozisyon"
+    },
+    {
+      "baslik": "Tek objektif",
+      "aciklama": "Bütün hafta tek bir sabit odak uzaklığıyla çekin. Zum yerine ayaklarınızla kadraj kurun.",
+      "baslangic": "2027-05-03",
+      "bitis": "2027-05-09",
+      "konu": "lensler"
+    },
+    {
+      "baslik": "Ellerin hikâyesi",
+      "aciklama": "Yüz göstermeden yalnızca ellerle bir hikâye anlatın: zanaat, iş, bekleyiş, dokunuş.",
+      "baslangic": "2027-05-10",
+      "bitis": "2027-05-16",
+      "konu": "kompozisyon"
+    },
+    {
+      "baslik": "Kıyıda bir gün",
+      "aciklama": "Kordon'da, iskelede ya da bir sahilde denizle insan arasındaki ilişkiyi arayın.",
+      "baslangic": "2027-05-17",
+      "bitis": "2027-05-23",
+      "konu": "kompozisyon"
+    },
+    {
+      "baslik": "Yukarıdan bakış",
+      "aciklama": "Kuşbakışı ya da yüksek bir noktadan çekin. Dünyayı bir harita gibi düzenleyen desenleri bulun.",
+      "baslangic": "2027-05-24",
+      "bitis": "2027-05-30",
+      "konu": "kompozisyon"
+    },
+    {
+      "baslik": "Negatif alan",
+      "aciklama": "Konunuzu küçük, çevresindeki boşluğu büyük tutun. Boşluğun karede ne anlattığını düşünün.",
+      "baslangic": "2027-05-31",
+      "bitis": "2027-06-06",
+      "konu": "kompozisyon"
+    },
+    {
+      "baslik": "Arkadan ışık",
+      "aciklama": "Güneşi konunuzun arkasına alın: saçlardaki ışık konturu, parlama ve yarı saydam yapraklar.",
+      "baslangic": "2027-06-07",
+      "bitis": "2027-06-13",
+      "konu": "isik"
+    },
+    {
+      "baslik": "Şenlik ve kalabalık",
+      "aciklama": "Bir festivalin, konserin ya da kalabalık bir meydanın enerjisini yakalayın. İnsanların arasında kalarak, saygılı bir mesafeyle çekin.",
+      "baslangic": "2027-06-14",
+      "bitis": "2027-06-20",
+      "konu": "hareket"
+    },
+    {
+      "baslik": "Mavi saat",
+      "aciklama": "Güneş battıktan sonraki kısa mavi zamanda şehrin ışıklarıyla gökyüzünü dengeleyin.",
+      "baslangic": "2027-06-21",
+      "bitis": "2027-06-27",
+      "konu": "isik"
+    },
+    {
+      "baslik": "Yansımalar",
+      "aciklama": "Vitrin camında, suda ya da aynada iki dünyayı tek karede birleştirin.",
+      "baslangic": "2027-06-28",
+      "bitis": "2027-07-04",
+      "konu": "kompozisyon"
+    },
+    {
+      "baslik": "Yaz tatili günlüğü",
+      "aciklama": "Tatilde ya da memlekette çektiğiniz kareler arasından bir sayfalık küçük bir günlük oluşturun.",
+      "baslangic": "2027-07-05",
+      "bitis": "2027-07-11",
+      "konu": "duzenleme"
+    },
+    {
+      "baslik": "Öğle güneşi",
+      "aciklama": "Fotoğrafçıların kaçtığı sert öğle ışığını bilinçli kullanın: koyu gölgeler, grafik biçimler.",
+      "baslangic": "2027-07-12",
+      "bitis": "2027-07-18",
+      "konu": "isik"
+    },
+    {
+      "baslik": "Film haftası",
+      "aciklama": "Bu hafta bir rulo film çekin ya da dijitalde tek bir 36 karelik sınır koyun. Her deklanşörü düşünerek basın.",
+      "baslangic": "2027-07-19",
+      "bitis": "2027-07-25",
+      "konu": "film"
+    },
+    {
+      "baslik": "Sıcağın renkleri",
+      "aciklama": "Yazın doygun renklerini arayın. Polarize filtre ya da beyaz dengesiyle gökyüzünü ve denizi güçlendirin.",
+      "baslangic": "2027-07-26",
+      "bitis": "2027-08-01",
+      "konu": "beyaz-dengesi"
+    },
+    {
+      "baslik": "Gece gökyüzü",
+      "aciklama": "Şehir ışıklarından uzaklaşıp yıldızları çekin. 500 kuralıyla en uzun enstantaneyi hesaplayın, odağı manuel kurun.",
+      "baslangic": "2027-08-02",
+      "bitis": "2027-08-08",
+      "konu": "hareket"
+    },
+    {
+      "baslik": "Perseid gecesi",
+      "aciklama": "Ağustosun meteor yağmuru haftası: Geniş açı, geniş diyafram ve art arda pozlamalarla gökyüzünü kaydedin.",
+      "baslangic": "2027-08-09",
+      "bitis": "2027-08-15",
+      "konu": "hareket"
+    },
+    {
+      "baslik": "Dünya Fotoğraf Günü",
+      "aciklama": "Size fotoğrafı sevdiren ilk kareyi yeniden çekin ya da fotoğraf makinenizin bir portresini yapın.",
+      "baslangic": "2027-08-16",
+      "bitis": "2027-08-22",
+      "konu": "pozlama-ucgeni"
+    },
+    {
+      "baslik": "Pazar yeri",
+      "aciklama": "Bir semt pazarında renkleri, sesleri ve insanları anlatan üç karelik bir seri çekin.",
+      "baslangic": "2027-08-23",
+      "bitis": "2027-08-29",
+      "konu": "kompozisyon"
+    },
+    {
+      "baslik": "Doğal çerçeveler",
+      "aciklama": "Ağaç dalları, kemerler ya da insanlarla doğal bir çerçeve kurun; konuyu çerçevenin derinliğine yerleştirin.",
+      "baslangic": "2027-08-30",
+      "bitis": "2027-09-05",
+      "konu": "kompozisyon"
+    },
+    {
+      "baslik": "Düşük ışık",
+      "aciklama": "Yalnızca mevcut ışıkla, flaşsız çekin. ISO'yu yükseltmekten korkmayın; greni bir anlatım aracı olarak kullanın.",
+      "baslangic": "2027-09-06",
+      "bitis": "2027-09-12",
+      "konu": "pozlama-ucgeni"
+    },
+    {
+      "baslik": "Bir nesnenin portresi",
+      "aciklama": "Sıradan bir nesneyi bir insan portresi gibi ışıklandırıp çekin.",
+      "baslangic": "2027-09-13",
+      "bitis": "2027-09-19",
+      "konu": "isik"
+    },
+    {
+      "baslik": "Kampüse dönüş",
+      "aciklama": "Yeni dönemin ilk haftasında kampüsü ilk kez görüyormuş gibi çekin.",
+      "baslangic": "2027-09-20",
+      "bitis": "2027-09-26",
+      "konu": "kompozisyon"
+    },
+    {
+      "baslik": "Sonbaharın ilk yağmuru",
+      "aciklama": "Yağmur damlalarını, şemsiyeleri ve buğulu camları çekin. Arkadan gelen ışık damlaları görünür kılar.",
+      "baslangic": "2027-09-27",
+      "bitis": "2027-10-03",
+      "konu": "isik"
+    },
+    {
+      "baslik": "Kalabalıkta yalnız",
+      "aciklama": "Kalabalığın içinde tek bir kişiyi öne çıkarın: ışıkla, renkle ya da netlikle.",
+      "baslangic": "2027-10-04",
+      "bitis": "2027-10-10",
+      "konu": "alan-derinligi"
+    },
+    {
+      "baslik": "Bir bina, üç bakış",
+      "aciklama": "Aynı binayı geniş açıyla, normal odak uzaklığıyla ve teleyle çekip perspektifin nasıl değiştiğini görün.",
+      "baslangic": "2027-10-11",
+      "bitis": "2027-10-17",
+      "konu": "lensler"
+    },
+    {
+      "baslik": "Altın saat portresi",
+      "aciklama": "Gün batımından önceki son saatte, yumuşak ve sıcak ışıkta bir portre çekin.",
+      "baslangic": "2027-10-18",
+      "bitis": "2027-10-24",
+      "konu": "isik"
+    },
+    {
+      "baslik": "Histogramı oku",
+      "aciklama": "Bir kareyi ekrana değil histograma bakarak pozlayın. Açık tonları patlatmadan olabildiğince sağa yaslayın.",
+      "baslangic": "2027-10-25",
+      "bitis": "2027-10-31",
+      "konu": "histogram"
+    },
+    {
+      "baslik": "Karanlık odada bir kare",
+      "aciklama": "Topluluk karanlık odasında bir negatiften baskı yapın ya da dijital bir kareyi karanlık oda mantığıyla açıp yakın.",
+      "baslangic": "2027-11-01",
+      "bitis": "2027-11-07",
+      "konu": "karanlik-oda"
+    },
+    {
+      "baslik": "Sokak köpekleri ve kediler",
+      "aciklama": "Şehrin dört ayaklı sakinlerini kendi göz hizalarından çekin.",
+      "baslangic": "2027-11-08",
+      "bitis": "2027-11-14",
+      "konu": "odaklama"
+    },
+    {
+      "baslik": "Ritim ve tekrar",
+      "aciklama": "Tekrar eden biçimlerden oluşan bir desen bulun, sonra o deseni bozan tek bir öğeyi bekleyin.",
+      "baslangic": "2027-11-15",
+      "bitis": "2027-11-21",
+      "konu": "kompozisyon"
+    },
+    {
+      "baslik": "Yılın karesi",
+      "aciklama": "Bir yıl boyunca çektiğiniz görev karelerinden en sevdiğinizi seçip yeniden düzenleyin ve paylaşın.",
+      "baslangic": "2027-11-22",
+      "bitis": "2027-11-28",
+      "konu": "duzenleme"
+    }
+  ],
+  "duvar": []
+}

@@ -35,7 +35,7 @@ collections:
             label: Duyurular
             label_singular: Duyuru
             widget: list
-            hint: En yeni duyuruyu en üste taşıyın. Eskiyen duyuruları silebilirsiniz.
+            hint: En yeni duyuruyu en üste taşıyın. Tarihi geçen duyurular sitede kendiliğinden gizlenir; isterseniz silebilirsiniz.
             summary: "{{fields.tarih}} — {{fields.baslik}}"
             fields:
               - { name: tarih, label: Tarih, widget: string, hint: "Örn. 3 Ekim 2026 veya 6–8 Ekim 2026" }
@@ -43,6 +43,60 @@ collections:
               - { name: baslik, label: Başlık, widget: string }
               - { name: metin, label: Açıklama, widget: text }
               - { name: bilgi, label: "Saat / yer / kayıt bilgisi", widget: string, required: false, hint: "Örn. Saat: 17.00 · Yer: MÖTBE Kültür Merkezi" }
+
+      # ── HAFTANIN GÖREVİ ─────────────────────────────────────
+      - name: gorev
+        label: Haftanın görevi
+        file: content/gorev.json
+        fields:
+          - { name: etiket, label: Instagram etiketi, widget: string, hint: "Üyelerin görev karelerini paylaşırken kullanacağı etiket. Örn. #efotgorev" }
+          - name: gorevler
+            label: Görevler
+            label_singular: Görev
+            widget: list
+            hint: Kasım 2027 sonuna kadar 53 haftalık görev hazır. Anasayfada tarihi bugünü kapsayan görev görünür; liste bitince görevler haftalık olarak baştan döner.
+            summary: "{{fields.baslangic}} — {{fields.baslik}}"
+            fields:
+              - { name: baslik, label: Görev adı, widget: string }
+              - { name: aciklama, label: Açıklama, widget: text }
+              - { name: baslangic, label: Başlangıç, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false }
+              - { name: bitis, label: Bitiş, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false }
+              - name: konu
+                label: İlgili Rehber konusu
+                widget: select
+                required: false
+                options: [pozlama-ucgeni, isik-olcumu, histogram, beyaz-dengesi, isik, flas, alan-derinligi, lensler, odaklama, sensor, dosya-formatlari, renk-yonetimi, duzenleme, kompozisyon, hareket, film, film-banyosu, karanlik-oda]
+          - name: duvar
+            label: Görev duvarı
+            label_singular: Kare
+            widget: list
+            required: false
+            hint: Etiketle paylaşılan karelerden seçtikleriniz. Anasayfada görevin altında görünür; en üstteki ilk sırada çıkar, en fazla 12 kare gösterilir. Liste boşken bölüm görünmez. Paylaşmadan önce fotoğrafın sahibinden izin alın.
+            summary: "{{fields.uye}} — {{fields.gorev}}"
+            fields:
+              - { name: foto, label: Fotoğraf, widget: image }
+              - { name: uye, label: Fotoğrafçı, widget: string }
+              - { name: gorev, label: Hangi görev, widget: string, required: false, hint: "Örn. Altın saat" }
+              - { name: instagram, label: Instagram kullanıcı adı, widget: string, required: false, hint: "Başında @ olmadan. Karta tıklayınca bu hesaba gider." }
+
+      # ── KARANLIK ODADAN ─────────────────────────────────────
+      - name: karanlikoda
+        label: Karanlık odadan
+        file: content/karanlikoda.json
+        fields:
+          - name: baskilar
+            label: Baskılar
+            label_singular: Baskı
+            widget: list
+            hint: Üyelerin EFOT karanlık odasında bastığı baskılar. Anasayfada kırmızı bir bantta görünür; en fazla 9 baskı gösterilir. Liste boşken bölüm görünmez. Baskıyı düz ışıkta, kâğıdın tamamı görünecek şekilde fotoğraflayın.
+            summary: "{{fields.baslik}} — {{fields.uye}}"
+            fields:
+              - { name: foto, label: Baskının fotoğrafı, widget: image }
+              - { name: baslik, label: Baskının adı, widget: string, required: false }
+              - { name: uye, label: Basan üye, widget: string }
+              - { name: kagit, label: Kâğıt, widget: string, required: false, hint: "Örn. Ilford Multigrade RC, 18×24" }
+              - { name: kamera, label: Çekildiği kamera, widget: string, required: false }
+              - { name: film, label: Film, widget: string, required: false, hint: "Örn. Ilford HP5 Plus" }
 
       # ── SERGİLER ────────────────────────────────────────────
       - name: sergiler
@@ -109,24 +163,28 @@ collections:
             collapsed: true
             fields:
               - { name: ad, label: Ad, widget: string }
+              - { name: tanitim, label: Kısa tanıtım, widget: text, required: false, hint: "Üyenin kendini 2–3 cümleyle anlattığı metin: ne çekiyor, neyin peşinde. Portfolyo sayfasında adının altında görünür." }
+              - { name: ekipman, label: Makine ve film, widget: string, required: false, hint: "Örn. Nikon FM2 · Kodak Tri-X 400" }
+              - { name: instagram, label: Instagram kullanıcı adı, widget: string, required: false, hint: "Başında @ olmadan, yalnızca kullanıcı adı. Örn. efot_ege" }
               - name: fotograflar
                 label: Fotoğraflar
                 label_singular: Fotoğraf
                 widget: list
                 required: false
-                hint: İlk fotoğraf, üyenin kapak fotoğrafı olarak kullanılır.
+                hint: "8–15 fotoğraf idealdir. İlk fotoğraf kapak olarak kullanılır. En uzun kenarı 2000 piksel civarı JPEG ya da WebP yeterli; fotoğrafların sırası, sitede görünen sıradır."
                 field: { name: foto, label: Fotoğraf, widget: image }
 
       # ── ANASAYFA ────────────────────────────────────────────
       - name: anasayfa
-        label: Anasayfa arka planı
+        label: Anasayfa ve site ayarları
         file: content/anasayfa.json
         fields:
+          - { name: sayac_kodu, label: Ziyaretçi sayacı (GoatCounter kodu), widget: string, required: false, hint: "goatcounter.com'da ücretsiz hesap açarken seçtiğiniz kod. Örn. hesabınız efot.goatcounter.com ise yalnızca efot yazın. Boşken sayaç çalışmaz; çerez kullanmaz." }
           - name: arka_plan_fotograflari
             label: Arka plan fotoğrafları
             label_singular: Fotoğraf
             widget: list
-            hint: Anasayfanın üst kısmında sırayla (30 saniyede bir) değişen fotoğraflar. Yatay fotoğraflar en iyi sonucu verir.
+            hint: Anasayfanın üst kısmında sırayla (7 saniyede bir; ziyaretçi "Sonraki kare" ile de ilerletebilir) değişen fotoğraflar. Yatay fotoğraflar en iyi sonucu verir.
             field: { name: foto, label: Fotoğraf, widget: image }
 
       # ── ETKİNLİKLER ─────────────────────────────────────────
@@ -188,7 +246,15 @@ collections:
               - { name: ad, label: Dergi adı, widget: string }
               - { name: yer, label: Konu / yer, widget: string, required: false }
               - { name: kapak, label: Kapak görseli, widget: image, required: false }
-              - { name: link, label: Online dergi linki, widget: string, required: false }
+              - { name: link, label: Online dergi linki, widget: string, required: false, hint: "Sayfalar eklenmemişse ziyaretçi bu bağlantıya gider." }
+              - name: sayfalar
+                label: Sayfalar
+                label_singular: Sayfa
+                widget: list
+                required: false
+                collapsed: true
+                hint: Derginin sayfa görselleri, sırasıyla. Eklenirse dergi sitede sayfa sayfa okunur. En uzun kenarı 1600 piksel civarı olan görseller yeterlidir.
+                field: { name: sayfa, label: Sayfa, widget: image }
 
       # ── ENVANTER ────────────────────────────────────────────
       - name: envanter
@@ -211,6 +277,27 @@ collections:
               - { name: yuva, label: Lens yuvası, widget: string, required: false }
               - { name: lensler, label: Envanterdeki lensler, widget: string, required: false }
               - { name: aciklama, label: Kısa açıklama, widget: text, required: false }
+              - { name: pil, label: Pil, widget: string, required: false, hint: "Örn. İki adet CR2" }
+              - name: baslarken
+                label: İlk ruloya başlarken
+                label_singular: Adım
+                widget: list
+                required: false
+                hint: Kameranın penceresinde sırayla gösterilir. Kısa ve sade yazın; 3–4 adım yeterli.
+                field: { name: adim, label: Adım, widget: text }
+              - { name: kilavuz, label: Kullanım kılavuzu bağlantısı, widget: string, required: false }
+          - name: odunc
+            label: Nasıl ödünç alınır?
+            widget: object
+            required: false
+            fields:
+              - { name: baslik, label: Başlık, widget: string, default: "Nasıl ödünç alınır?" }
+              - name: adimlar
+                label: Adımlar
+                label_singular: Adım
+                widget: list
+                field: { name: adim, label: Adım, widget: text }
+              - { name: not, label: Alt not, widget: string, required: false }
           - name: kitaplar
             label: Kitaplar
             label_singular: Kitap

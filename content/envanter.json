@@ -9,7 +9,13 @@
       "adet": 3,
       "lensler": "Nikkor AF 35-70 (2), Nikkor AF 35-80",
       "yil": "1994",
-      "odak": "Otomatik"
+      "odak": "Otomatik",
+      "pil": "Bir adet 2CR5 (6 V lityum)",
+      "baslarken": [
+        "Pili tak, kapağı açıp film ucunu turuncu işarete kadar çek ve kapağı kapat; makine filmi kendisi sarar, ISO'yu da kartuştan okur.",
+        "Mod kadranını P'ye al. Deklanşöre yarım bas, netlenince sonuna kadar bas.",
+        "Rulo bitince makine filmi kendisi geri sarar. Sarma sesi bitmeden kapağı açma."
+      ]
     },
     {
       "film": "35mm",
@@ -20,7 +26,13 @@
       "adet": 2,
       "lensler": "Nikkor AF 35-80, bir gövde lenssiz",
       "yil": "1998",
-      "odak": "Otomatik"
+      "odak": "Otomatik",
+      "pil": "İki adet CR123A",
+      "baslarken": [
+        "Pili tak, kapağı açıp film ucunu turuncu işarete kadar çek ve kapağı kapat; makine filmi kendisi sarar, ISO'yu da kartuştan okur.",
+        "Mod kadranını P'ye al. Deklanşöre yarım bas, netlenince sonuna kadar bas.",
+        "Rulo bitince makine filmi kendisi geri sarar. Sarma sesi bitmeden kapağı açma."
+      ]
     },
     {
       "film": "35mm",
@@ -31,7 +43,13 @@
       "adet": 3,
       "lensler": "Nikkor AF 35-135, Nikkor AF 35-70, Nikkor AF 28-80",
       "yil": "2001",
-      "odak": "Otomatik"
+      "odak": "Otomatik",
+      "pil": "İki adet CR2",
+      "baslarken": [
+        "Pili tak, kapağı açıp film ucunu turuncu işarete kadar çek ve kapağı kapat; makine filmi kendisi sarar, ISO'yu da kartuştan okur.",
+        "Mod kadranını P'ye al. Deklanşöre yarım bas, netlenince sonuna kadar bas.",
+        "Rulo bitince makine filmi kendisi geri sarar. Sarma sesi bitmeden kapağı açma."
+      ]
     },
     {
       "film": "35mm",
@@ -42,7 +60,13 @@
       "adet": 1,
       "lensler": "Nikkor AF 35-80",
       "yil": "1994",
-      "odak": "Otomatik"
+      "odak": "Otomatik",
+      "pil": "İki adet CR123A",
+      "baslarken": [
+        "Pili tak, kapağı açıp film ucunu turuncu işarete kadar çek ve kapağı kapat; makine filmi kendisi sarar, ISO'yu da kartuştan okur.",
+        "Mod kadranını P'ye al. Deklanşöre yarım bas, netlenince sonuna kadar bas.",
+        "Rulo bitince makine filmi kendisi geri sarar. Sarma sesi bitmeden kapağı açma."
+      ]
     },
     {
       "film": "35mm",
@@ -53,7 +77,13 @@
       "adet": 1,
       "lensler": "Nikkor AF 35-80",
       "yil": "2003",
-      "odak": "Otomatik"
+      "odak": "Otomatik",
+      "pil": "İki adet CR2",
+      "baslarken": [
+        "Pili tak, kapağı açıp film ucunu turuncu işarete kadar çek ve kapağı kapat; makine filmi kendisi sarar, ISO'yu da kartuştan okur.",
+        "Mod kadranını P'ye al. Deklanşöre yarım bas, netlenince sonuna kadar bas.",
+        "Rulo bitince makine filmi kendisi geri sarar. Sarma sesi bitmeden kapağı açma."
+      ]
     },
     {
       "film": "35mm",
@@ -64,7 +94,13 @@
       "adet": 1,
       "lensler": "Nikkor 35-70",
       "yil": "1990",
-      "odak": "Otomatik"
+      "odak": "Otomatik",
+      "pil": "Bir adet 2CR5 (6 V lityum)",
+      "baslarken": [
+        "Pili tak, kapağı açıp film ucunu turuncu işarete kadar çek ve kapağı kapat; makine filmi kendisi sarar, ISO'yu da kartuştan okur.",
+        "Mod kadranını P'ye al. Deklanşöre yarım bas, netlenince sonuna kadar bas.",
+        "Rulo bitince makine filmi kendisi geri sarar. Sarma sesi bitmeden kapağı açma."
+      ]
     },
     {
       "film": "35mm",
@@ -75,7 +111,14 @@
       "adet": 1,
       "lensler": "Canon AF 35-80",
       "yil": "1990",
-      "odak": "Otomatik"
+      "odak": "Otomatik",
+      "pil": "Bir adet 2CR5 (6 V lityum)",
+      "baslarken": [
+        "Pili tak, kapağı açıp film ucunu turuncu işarete kadar çek ve kapağı kapat; makine filmi kendisi sarar, ISO'yu da kartuştan okur.",
+        "Mod kadranını P'ye al. Deklanşöre yarım bas, netlenince sonuna kadar bas.",
+        "Rulo bitince makine filmi kendisi geri sarar. Sarma sesi bitmeden kapağı açma."
+      ],
+      "kilavuz": "https://www.manualsdir.com/manuals/633241/canon-eos-1000-f.html"
     },
     {
       "film": "35mm",
@@ -86,7 +129,13 @@
       "adet": 1,
       "lensler": "Canon AF 28-80",
       "yil": "1990'lar",
-      "odak": "Otomatik"
+      "odak": "Otomatik",
+      "pil": "Modele göre 2CR5 ya da CR2; pil kapağının içinde yazar",
+      "baslarken": [
+        "Pili tak, kapağı açıp film ucunu turuncu işarete kadar çek ve kapağı kapat; makine filmi kendisi sarar, ISO'yu da kartuştan okur.",
+        "Mod kadranını P'ye al. Deklanşöre yarım bas, netlenince sonuna kadar bas.",
+        "Rulo bitince makine filmi kendisi geri sarar. Sarma sesi bitmeden kapağı açma."
+      ]
     },
     {
       "film": "35mm",
@@ -97,7 +146,15 @@
       "adet": 1,
       "lensler": "Canon 50mm",
       "yil": "1970'ler",
-      "odak": "Manuel"
+      "odak": "Manuel",
+      "pil": "625 tipi 1,35 V düğme pil (yalnızca ışık ölçer için)",
+      "baslarken": [
+        "Pil yalnızca ışık ölçeri çalıştırır; makine pilsiz de çeker ama o zaman pozlamayı sen tahmin edersin.",
+        "Film ucunu sarma makarasına geçir, kapağı kapatıp iki kare boşa çek. Sararken geri sarma kolu da dönüyorsa film doğru takılmıştır.",
+        "Enstantane önceliklidir: enstantaneyi sen seçersin, diyaframı makine ayarlar. Netliği objektifi çevirerek sen yaparsın.",
+        "Rulo bitince alttaki geri sarma düğmesine bas, geri sarma kolunu çevirerek filmi kartuşa topla; kapağı ancak sonra aç."
+      ],
+      "kilavuz": "https://www.manualslib.com/manual/3365311/Canon-Ex-Auto.html"
     },
     {
       "film": "35mm",
@@ -108,7 +165,14 @@
       "adet": 2,
       "lensler": "Sabit lens",
       "yil": "2022",
-      "odak": "Sabit odak"
+      "odak": "Sabit odak",
+      "pil": "Bir adet AAA (yalnızca flaş için)",
+      "baslarken": [
+        "Yarım kare çeker: 36 pozluk bir rulodan yaklaşık 72 kare çıkar.",
+        "Odak ve enstantane sabittir (1/100 sn). Gündüz ISO 200–400 film kullan, kapalı alanda flaşı aç.",
+        "Konuya en az 1–1,5 metre uzak dur ve her kareden sonra filmi sar.",
+        "Rulo bitince alttaki geri sarma düğmesine bas, geri sarma kolunu çevirerek filmi kartuşa topla; kapağı ancak sonra aç."
+      ]
     },
     {
       "film": "35mm",
@@ -118,8 +182,15 @@
       "tur": "Kompakt",
       "adet": 1,
       "lensler": "Sabit lens",
-      "yil": "–",
-      "odak": "–"
+      "yil": "2025",
+      "odak": "Sabit odak",
+      "pil": "Bir adet AA (yalnızca flaş için)",
+      "baslarken": [
+        "Ön kapak hem objektifi korur hem deklanşörü kilitler; çekmek için kapağı aç.",
+        "Odak ve enstantane sabittir (1/100 sn). ISO 400 film her koşula uyar; kapalı alanda flaşı kullan.",
+        "Deklanşör ve flaş, film sarılınca kurulur: her kareden sonra filmi sar. Konuya en az 1,5 metre uzak dur.",
+        "Rulo bitince alttaki geri sarma düğmesine bas, geri sarma kolunu çevirerek filmi kartuşa topla; kapağı ancak sonra aç."
+      ]
     },
     {
       "film": "35mm",
@@ -130,7 +201,14 @@
       "adet": 1,
       "lensler": "28-70",
       "yil": "1984",
-      "odak": "Manuel"
+      "odak": "Manuel",
+      "pil": "İki adet LR44 ya da SR44",
+      "baslarken": [
+        "Film ucunu sarma makarasına geçir, kapağı kapatıp iki kare boşa çek. Sararken geri sarma kolu da dönüyorsa film doğru takılmıştır.",
+        "ISO kadranını filmine göre ayarla. Kadranı A'ya alırsan diyaframı sen seçersin, enstantaneyi makine ayarlar.",
+        "Netliği objektifi çevirerek sen yaparsın: vizörün ortasındaki bölünmüş daire birleşince konu nettir.",
+        "Rulo bitince alttaki geri sarma düğmesine bas, geri sarma kolunu çevirerek filmi kartuşa topla; kapağı ancak sonra aç."
+      ]
     },
     {
       "film": "35mm",
@@ -141,7 +219,15 @@
       "adet": 1,
       "lensler": "Sigma 35-70",
       "yil": "–",
-      "odak": "Manuel"
+      "odak": "Manuel",
+      "pil": "İki adet LR44",
+      "baslarken": [
+        "Pil yalnızca ışık ölçeri çalıştırır; deklanşör mekaniktir.",
+        "Film ucunu sarma makarasına geçir, kapağı kapatıp iki kare boşa çek. Sararken geri sarma kolu da dönüyorsa film doğru takılmıştır.",
+        "ISO'yu filmine göre ayarla, vizördeki ışıklar dengeye gelene kadar diyaframı ya da enstantaneyi çevir. Netliği elle yaparsın.",
+        "Rulo bitince alttaki geri sarma düğmesine bas, geri sarma kolunu çevirerek filmi kartuşa topla; kapağı ancak sonra aç."
+      ],
+      "kilavuz": "https://butkus.org/chinon/revue/revueflex_sc2/revueflex_sc2.htm"
     },
     {
       "film": "35mm",
@@ -152,7 +238,14 @@
       "adet": 1,
       "lensler": "Vivitar 28-70",
       "yil": "–",
-      "odak": "Manuel"
+      "odak": "Manuel",
+      "pil": "Işık ölçer için düğme pil; türü pil kapağında yazar",
+      "baslarken": [
+        "Film ucunu sarma makarasına geçir, kapağı kapatıp iki kare boşa çek. Sararken geri sarma kolu da dönüyorsa film doğru takılmıştır.",
+        "Tamamen manuel bir makinedir: ISO'yu filmine göre ayarla, ışık ölçer göstergesine bakarak diyaframı ve enstantaneyi sen seçersin.",
+        "Netliği objektifi çevirerek sen yaparsın: vizörün ortasındaki bölünmüş daire birleşince konu nettir.",
+        "Rulo bitince alttaki geri sarma düğmesine bas, geri sarma kolunu çevirerek filmi kartuşa topla; kapağı ancak sonra aç."
+      ]
     },
     {
       "film": "120",
@@ -163,39 +256,951 @@
       "adet": 1,
       "lensler": "Sabit lens",
       "yil": "1970",
-      "odak": "Manuel"
+      "odak": "Manuel",
+      "pil": "625 tipi 1,35 V düğme pil (yalnızca ışık ölçer için)",
+      "baslarken": [
+        "120 film kullanır, bir rulodan 6×6 cm boyutunda 12 kare çıkar.",
+        "Filmi takarken kâğıttaki başlangıç okunu makinedeki işaretle hizala, kapağı kapat ve kolu sayaç 1'i gösterene kadar çevir.",
+        "Üstteki vizörden bakarsın, görüntü sağ-sol ters görünür. Fotoğrafı alttaki objektif çeker; çok yakın çekimlerde kadrajı biraz yukarı kaydır.",
+        "Pil yalnızca ışık ölçer içindir; makine pilsiz de çeker. Rulo bitince kolu çevirerek filmi sonuna kadar sar ve karanlıkta çıkar."
+      ]
     }
   ],
   "kitaplar": [
     {
-      "etiket": "Fotoğraf Kitabı",
-      "baslik": "[Kitap Adı 1 — Yazar]",
-      "not": "[Kısa not: konusu, baskı yılı vb.]"
+      "etiket": "Kitap",
+      "baslik": "2. Uluslararası İzmir Fotoğraf Günleri",
+      "not": ""
     },
     {
-      "etiket": "Fotoğraf Kitabı",
-      "baslik": "[Kitap Adı 2 — Yazar]",
-      "not": "[Kısa not.]"
+      "etiket": "Kitap",
+      "baslik": "4 Mevsim Kocaeli Ulusal Fotoğraf Yarışması",
+      "not": ""
     },
     {
-      "etiket": "Teknik Kaynak",
-      "baslik": "[Kitap Adı 3 — Yazar]",
-      "not": "[Kısa not.]"
+      "etiket": "Kitap",
+      "baslik": "50. Yıl Köşkü – Ahmet Rüştü Doğan",
+      "not": ""
     },
     {
-      "etiket": "Fotoğraf Kitabı",
-      "baslik": "[Kitap Adı 4 — Yazar]",
-      "not": "[Kısa not.]"
+      "etiket": "Kitap",
+      "baslik": "50. Yıl Köşkü – Bedri Karayağmurlar",
+      "not": ""
     },
     {
-      "etiket": "Teori",
-      "baslik": "[Kitap Adı 5 — Yazar]",
-      "not": "[Kısa not.]"
+      "etiket": "Kitap",
+      "baslik": "50. Yıl Köşkü – Gürcan Öner",
+      "not": ""
     },
     {
-      "etiket": "Fotoğraf Kitabı",
-      "baslik": "[Kitap Adı 6 — Yazar]",
-      "not": "[Kısa not.]"
+      "etiket": "Kitap",
+      "baslik": "50. Yıl Köşkü – İlke Veral",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "50. Yıl Köşkü – Orhan Alptürk",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "50. Yıl Köşkü – Şefkat İşlegen",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "8. Tarım ve İnsan Fotoğraf Yarışması",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "A'dan Z'ye Dijital Fotoğrafçılık – Yavuz Kerem Demirbaş",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "A'dan Z'ye Seyahat Fotoğrafçılığı",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Adana",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Afoni – Güney Erol",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Ali-Ali Var – Tahir Ün",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Apeiron Dergisi",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Arkeo Atlas: Anadolu'nun Arkeoloji Atlası",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Bilim ve Teknik: Yeni Ufuklara 2",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Bir Doktorun Anatomisi – Taner Özek",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "BÜFOK Bülten (2001)",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Cat Fever – Ekin Küçük",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Çağımızın Tanıkları: Belgesel Fotoğrafçıları Anlatıyor – Ken Light",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Çakrağan Faaliyet Raporu",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Çeşmeler 1996",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Çukurova Üniversitesi 2. Fotoğraf Yarışması 2015",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Çukurova Üniversitesi Fotoğraf Yarışması 2014",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Dünden Bugüne Karşıyaka Ulusal Fotoğraf Yarışması",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Eczacıbaşı Seçmeler 2 (1998)",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Efes Planı",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Efes-Mimas Yolu",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "EFOT İzmir Köylerinde Yaşam",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Engerek Dergisi (2010)",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Fotoğraf Dergisi – Ağustos 1998",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Fotoğraf Dergisi – Nisan 1999",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Fotoğraf Dergisi – Ekim 1999",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Fotoğraf Dergisi – Aralık 1999",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Fotoğraf Dergisi – Haziran 2000",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Fotoğraf Dergisi – Ağustos 2001",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Fotoğraf Dergisi – Ağustos 2002",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Fotoğraf Dergisi – Aralık 2002",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Fotoğraf Dergisi – Ekim 2003",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Fotoğraf Dergisi – Ağustos 2004",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Fotoğraf Dergisi – Ekim 2006",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Fotoğraf Dergisi – Eylül 2012",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Fotoğraf Neden Kusursuz Olmak Zorunda Değildir? – Jackie Higgins",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Fotoğraf Nerede Biter? – Barbar Golshiri",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Fotoğrafla Yaşamak – Cemal Turgay",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Fransa Fotoğraf Kuruluşları Ulusal Federasyonu Sergisi",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Free Fall – Erdem Varol",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Kış 1998 (Sayı: 198)",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Kış 2000",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Kasım 2000",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Mart 2001",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Mayıs 2001",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Temmuz 2001",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Eylül 2001",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Kasım 2001",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Mart 2002",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Mayıs 2002",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Temmuz 2002",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Eylül 2002",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Kasım 2002",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Ocak 2003",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Mart 2003",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Mayıs 2003",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Temmuz 2003",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Eylül 2003",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Kasım 2003 – Ocak 2004 (Sayı: 32)",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Ocak 2004",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Mart – Mayıs 2004 (Sayı: 34)",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Mayıs 2004",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Temmuz 2004",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Temmuz – Eylül 2004 (Sayı: 36)",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Eylül 2004",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – 15 Eylül – 15 Kasım 2004 (Sayı: 37)",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Kasım 2004",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Kasım – Aralık 2004 (Sayı: 38)",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Mart 2005",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Mayıs 2005",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Ocak – Şubat 2006 (Sayı: 45)",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Mart 2006",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Mart – Nisan 2006 (Sayı: 46)",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Mayıs 2006",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Temmuz – Ağustos 2006 (Sayı: 48)",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Özel Sayı No: 2",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Geniş Açı Fotoğraf Sanatı Dergisi – Özel Sayı No: 3",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Göç Hikayeleri Fotoröportaj Sergisi",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Gözaltı",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Gülperin Sertdemir Kampüs Kültür Merkezi Sanat Galerisi",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Hatırlamak ve Anlatmak İçin Şehre Sergi 2016",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "İBB Fotoğraf Yarışması 1992",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "İFOD 30. Yıl",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "İFOD Bakaç (2015)",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "İFSAK Fotoğraf ve Sinema Dergisi",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "İletişim ve Grafik Tasarım – Emre Becer",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Inside – Okan Pulat",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "İz Dergisi – 2006",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "İz Dergisi – 2008",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "İz Dergisi – İlkbahar 2016",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "İz Dergisi – Ağustos – Eylül – Ekim 2016",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "İz Dergisi – Kasım – Aralık 2016 / Ocak 2017",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "İz Dergisi – Şubat – Mart – Nisan 2017",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "İz Düşümü",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "KAFA Dergisi: Fotoğraf 2",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "Kare Dergisi",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Mahal No 238",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Marmaris Fotoğraf Dostları Derneği 2012",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Misafirhane",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "National Geographic: Çalışanlar – Fotoğraftaki Dünya",
+      "not": ""
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "National Geographic Dergisi – Mayıs 2013",
+      "not": "Köpek Dövüşleri · 100 Yılı Deviren Çınarlar · Zimbabve · Dünyanın Gübresi · Element Avı"
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "National Geographic Dergisi – Haziran 2013",
+      "not": "Eko Köyler · James Cameron · Avustralya'nın Yerlileri · Everest Çöp İçinde"
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "National Geographic Dergisi – Ağustos 2013",
+      "not": "Neden Vazgeçemiyoruz: Şeker · Türkiye'nin Tehlike Altındaki Gölleri · Özel Dosya Aslan"
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "National Geographic Dergisi – Ekim 2013",
+      "not": "125. Yıl Koleksiyon Sayısı / Fotoğraf Özel"
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "National Geographic Dergisi – Kasım 2013",
+      "not": "Tim Samaras · Kimbe Körfezi · Amerika Kıyılarını Haritalandırmak · Nijerya · Norveç"
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "National Geographic Dergisi – Ocak 2014",
+      "not": "Putin'in Partisi · Kâşiflerin Biriktirdikleri · Konuk İşçiler · Komodo Ejderi · Kayapo Cesareti"
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "National Geographic Dergisi – Şubat 2014",
+      "not": "Beyin Nasıl Çalışıyor · Brunelleschi'nin Kubbesi · Kanada'da Altına Hücum · Maya Kimlikleri"
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "National Geographic Dergisi – Mart 2014",
+      "not": "Kara Dün / İkizler · Suriye'de Kaos · Yeni Zelanda · Atların İnsanları · Çiçeklerin Çağrısı"
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "National Geographic Dergisi – Nisan 2014",
+      "not": "Temiz Kömür Olur Mu? · Bir Cennet İki Atol · Dev Teleskop ALMA · Yabani ama Evcil"
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "National Geographic Dergisi – Mayıs 2014",
+      "not": "Dünyayı Doyurmak · Buğday · Dinozor Kazısı · St. Lawrence Körfezi · Paris'te Aşk ve Yük Oluş"
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "National Geographic Dergisi – Haziran 2014",
+      "not": "Anadolu'nun Heykel Atölyesi · Gıdada Mavi Devrim · Denizkapağanı · Sibirya Tırnakları"
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "National Geographic Dergisi – Temmuz 2014",
+      "not": "Paul Salopek: Cennetten Çıkış Yürüyüşü · Golyat Orfozu · Afrika'da Tarım · Astrobiyoloji"
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "National Geographic Dergisi – Ağustos 2014",
+      "not": "Şark Çıbanı · Gombe Portreleri · Açlığın Yeni Yüzü · Franz Josef Toprakları · Yeraltı Tünelleri"
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "National Geographic Dergisi – Eylül 2014",
+      "not": "Taş Devri Diyeti · Roma'nın Yaramaz Çocuğu: Neron · Güney Line Adaları · Parlak Krallık Tayland"
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "National Geographic Dergisi – Ekim 2014",
+      "not": "Güçlü Dev Spinosaurus · Yeni Yeşil Devrim · Gürcistan'da Ortaçağ Sığınağı · Nükleer Turizm"
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "National Geographic Dergisi – Kasım 2014",
+      "not": "Deniz Fenerleri · Beyin Avcısı Parazitler · Everest'te Yas · Fas'ın Oyuncu Maymunları"
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "National Geographic Dergisi – Aralık 2014",
+      "not": "Sofra Keyfi · Üç Boyutlu Yazıcı · Salopek Ortadoğu'da · Güney Afrika Deniz Koruma Alanları"
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "National Geographic Dergisi – Ocak 2015",
+      "not": "İlk Yıl · İlk Sanatçılar · Afrika'da İlk Lagos · Evrene İlk Bakış · Boğaz'ın İlk Sahipleri"
+    },
+    {
+      "etiket": "Dergi",
+      "baslik": "National Geographic Dergisi – Ekim 2016",
+      "not": "Değişen Küba · Ölümcül Ticaret · Yeni Avrupalılar · Ben de Amerikalıyım · Kar Maymunları"
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "National Geographic: Yunan Adaları",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Nikos Economopoulos",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "On the Road – Serkan Çolak",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Onaylı Fotoğraf Yarışmaları 14 – Türkiye Fotoğraf Sanatı Federasyonu (TFSF)",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Onaylı Fotoğraf Yarışmaları 15 – Türkiye Fotoğraf Sanatı Federasyonu (TFSF)",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Onaylı Fotoğraf Yarışmaları 16 – Türkiye Fotoğraf Sanatı Federasyonu (TFSF)",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Passengers – Esra Özgüroğlu",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Profesyonel Tanıtım Fotoğrafçıları Derneği 2001",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Renk'arnasyon – Orhan Cem Çetin",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Sadık Demiröz",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Sanki – Merih Akoğul",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Sıfır Yılı",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Siyah Beyaz Baskı – Ergün Turan",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Solgun Çizgiler – Dr. Taner Özek",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "System",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Şahika Aktuğ Gönül",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Tanıdığım Yüzler – Çerkes Karadağ",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Taş Bağırlı Aladağlar – İzmir Fotoğraf Akademisi",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "The Catalogue",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Traveller – National Geographic",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 1: İzzet Keribar",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 2: Gülnur Sözmen",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 4: İbrahim Zaman",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 5: Gültekin Çizgen",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 6: Ara Güler",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 7: Sabit Kalfagil",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 9: Tuğrul Çakar",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 10: Kâzım Zaim",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 11: Ali Öz",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 12: Şakir Eczacıbaşı",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 13: Ozan Sağdıç",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 14: A. Halim Kulaksız",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 15: S. Haluk Uygur",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 16: Güler Ertan",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 17: İbrahim Demirel",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 18: Faruk Akbaş",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 19: Sıtkı Fırat",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 20: Ersin Alok",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 21: Adnan Ataç",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 22: Merih Akoğul",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 23: Erdal Yazıcı",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 24: Süha Derbent",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 26: Reha Bilir",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 27: Coşkun Aral",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 29: Maruf Şinik",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 30: Timurtaş Onan",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 31: Ali Borovalı",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 32: Tülin Altılar",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 33: Şemsi Güner",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 34: İsa Çelik",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 35: Muzaffer Sütlüoğlu",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 36: Hüsnü Gürsel",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 37: Cengiz Karlıova",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 38: Adnan Veli Kuvanlık",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 39: Sadık Demiröz",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafçıları Kütüphanesi 40: İlyas Göçmen",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Türk Fotoğrafında 101 Kompozisyon 101 Yorum – Gültekin Çizgen",
+      "not": ""
+    },
+    {
+      "etiket": "Kitap",
+      "baslik": "Yollar... Sokaklar...",
+      "not": ""
     }
-  ]
+  ],
+  "odunc": {
+    "baslik": "Nasıl ödünç alınır?",
+    "adimlar": [
+      "Hangi kamerayı ne zaman almak istediğini İletişim'den ya da topluluk odasında bize yaz.",
+      "Teslim alırken bir eğitmen kamerayı birlikte inceler, nasıl kullanıldığını gösterir.",
+      "Filmini tak ve çek. Siyah-beyaz çektiysen banyoyu karanlık odada eğitmen eşliğinde birlikte yaparız.",
+      "Kamerayı zamanında ve temiz teslim et. Bir sorun olursa hemen haber ver; bu makineler topluluğun ortak emeği."
+    ],
+    "not": "Kameralar yalnızca EFOT üyelerine ödünç verilir."
+  }
 }
