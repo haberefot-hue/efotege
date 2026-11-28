@@ -1083,9 +1083,6 @@ body.lb-on{overflow:hidden;}
     </div>
     <figure class="frame" id="frame" style="margin:0">
       <div class="frame-stage" id="frameStage"></div>
-      <figcaption class="frame-foot">
-        <span id="frameCap" aria-live="polite"></span>
-      </figcaption>
     </figure>
   </section>
 
@@ -1800,10 +1797,6 @@ const photoOwner = new Map();   // fotoğraf yolu → çeken kişi (anasayfa alt
 
 // ── Anasayfa: kapak fotoğrafı (yavaşça değişir, "Sonraki kare" ile ilerletilir) ──
 const hero = { photos: [], i: 0, timer: null, imgs: [] };
-function heroCaption(src){
-  const who = photoOwner.get(src);
-  return who ? 'Fotoğraf: <strong>' + esc(who) + '</strong>' : '';
-}
 function heroGo(n){
   const P = hero.photos; if(!P.length) return;
   hero.i = (n + P.length) % P.length;
@@ -1821,7 +1814,6 @@ function heroGo(n){
     img.classList.remove('on'); void img.offsetWidth; img.classList.add('on');
   };
   img.complete ? show() : img.addEventListener('load', show, {once:true});
-  $('frameCap').innerHTML = heroCaption(src);
   const next = P[(hero.i + 1) % P.length]; if(next){ const pre = new Image(); pre.src = next; }
 }
 function heroLoop(){
@@ -2427,7 +2419,6 @@ function renderPortfolyo(uyeler){
       '<div class="info"><h2>' + esc(m.name) + '</h2>' + (m.gear ? '<span class="gear">' + esc(m.gear) + '</span>' : '') + '<p>' + m.photos.length + ' fotoğraf <span class="arr" aria-hidden="true">→</span></p></div>' +
       '<div class="ph"><img ' + TI(m.photos[0]) + ' alt="' + esc(m.name) + ' portfolyo kapağı" loading="lazy" decoding="async"></div>' +
     '</a>').join('') : '<p class="empty-note">Üye portfolyoları yakında eklenecek.</p>';
-  if(hero.photos.length) $('frameCap').innerHTML = heroCaption(hero.photos[hero.i]);
 }
 function openMember(m){
   $('detail-name').textContent = m.name;
