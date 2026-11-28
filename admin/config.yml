@@ -7,6 +7,9 @@ backend:
   name: github
   repo: haberefot-hue/efotege
   branch: main
+  # Site Cloudflare'de yayınlanıyor; GitHub girişi Netlify üzerinden yapılır.
+  # Netlify sitesini silmeyin, bu giriş için gerekli.
+  site_domain: efotege.netlify.app
   commit_messages:
     update: "{{collection}} güncellendi"
     uploadMedia: "Görsel yüklendi: {{path}}"

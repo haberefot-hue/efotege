@@ -1,0 +1,10 @@
+// Cloudflare Workers ayarları: site statik dosyalardan oluşur.
+{
+  "name": "efotege",
+  "compatibility_date": "2025-11-01",
+  "assets": {
+    "directory": ".",
+    // olmayan sayfalarda 404.html gösterilir
+    "not_found_handling": "404-page"
+  }
+}

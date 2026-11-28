@@ -1,0 +1,10 @@
+# Cloudflare'e yüklenmeyecek dosyalar
+.git
+.gitignore
+.assetsignore
+.taste-skill
+node_modules
+araclar
+KURULUM.md
+netlify.toml
+wrangler.jsonc

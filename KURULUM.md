@@ -87,6 +87,9 @@ Notlar:
 - Netlify'da **Site configuration → Build & deploy → Branches and deploy contexts** altında "Branch deploys" ayarı **"Deploy only the production branch"** olarak kalmalı. Aksi halde `taslak` da ayrıca yayınlanır.
 - Yönetim panelinden (`/admin`) yapılan değişiklikler doğrudan `main`'e gider ve her **Yayınla** bir Netlify yayını demektir. Panelde birkaç değişikliği birlikte yapıp tek seferde yayınlamak kredi tasarrufu sağlar.
 
+- Site artık **Cloudflare Workers**'ta yayınlanıyor (`wrangler.jsonc`, `_headers`, `.assetsignore`). Cloudflare'de derleme komutu (Build command) `node araclar/paylasim.mjs` olmalı; paylaşım sayfalarını, sitemap.xml ve robots.txt dosyalarını bu üretir.
+- Yönetim panelinin GitHub girişi hâlâ Netlify üzerinden yapılır (`admin/config.yml` → `site_domain`). Netlify sitesini silmeyin; kredi harcamaması için Netlify'da otomatik derlemeyi durdurmak (Stop builds) yeterlidir.
+
 ---
 
 **Not:** Siteyi bilgisayarınızda `index.html`'e çift tıklayarak açarsanız içerik görünmez; bu normaldir. İçerik ayrı dosyalardan yüklendiği için site yalnızca yayındayken (Netlify) doğru çalışır.
