@@ -88,7 +88,7 @@ Notlar:
 - Yönetim panelinden (`/admin`) yapılan değişiklikler doğrudan `main`'e gider ve her **Yayınla** bir Netlify yayını demektir. Panelde birkaç değişikliği birlikte yapıp tek seferde yayınlamak kredi tasarrufu sağlar.
 
 - Site artık **Cloudflare Workers**'ta yayınlanıyor (`wrangler.jsonc`, `_headers`, `.assetsignore`). Cloudflare'de derleme komutu (Build command) `node araclar/paylasim.mjs` olmalı; paylaşım sayfalarını, sitemap.xml ve robots.txt dosyalarını bu üretir.
-- Yönetim panelinin GitHub girişi hâlâ Netlify üzerinden yapılır (`admin/config.yml` → `site_domain`). Netlify sitesini silmeyin; kredi harcamaması için Netlify'da otomatik derlemeyi durdurmak (Stop builds) yeterlidir.
+- Yönetim panelinin GitHub girişi sitenin kendi Worker'ı ile yapılır (`src/giris.js`, `admin/config.yml` → `base_url`). Bunun için GitHub'da bir OAuth App gerekir (Callback URL: `https://efotege.haber-efot.workers.dev/callback`); Client ID ve Client Secret, Cloudflare'de efotege → Settings → Variables and Secrets altına `GITHUB_CLIENT_ID` (Text) ve `GITHUB_CLIENT_SECRET` (Secret) olarak girilir.
 
 ---
 
