@@ -1085,11 +1085,6 @@ body.lb-on{overflow:hidden;}
       <div class="frame-stage" id="frameStage"></div>
       <figcaption class="frame-foot">
         <span id="frameCap" aria-live="polite"></span>
-        <button type="button" class="advance" id="advance" hidden>
-          <span class="counter" id="frameCount"></span>
-          <span>Sonraki kare</span>
-          <span class="lever" aria-hidden="true">→</span>
-        </button>
       </figcaption>
     </figure>
   </section>
@@ -1827,7 +1822,6 @@ function heroGo(n){
   };
   img.complete ? show() : img.addEventListener('load', show, {once:true});
   $('frameCap').innerHTML = heroCaption(src);
-  $('frameCount').textContent = (hero.i + 1) + ' / ' + P.length;
   const next = P[(hero.i + 1) % P.length]; if(next){ const pre = new Image(); pre.src = next; }
 }
 function heroLoop(){
@@ -1839,11 +1833,9 @@ function startHero(photos){
   hero.photos = (photos || []).filter(Boolean);
   if(!hero.photos.length){ $('frame').hidden = true; return; }
   heroGo(0);
-  if(hero.photos.length > 1){ $('advance').hidden = false; }
   heroLoop();
   const st = $('stamp'); if(st && !st.firstChild){ const im = new Image(); setT(im, hero.photos[0]); im.alt = ''; im.loading = 'lazy'; st.appendChild(im); }
 }
-$('advance').addEventListener('click', () => { heroGo(hero.i + 1); heroLoop(); });
 // kapak fotoğrafı: yana kaydırınca da kare değişir (sola: sonraki, sağa: önceki)
 (() => {
   const st = $('frameStage'); let x0 = null, y0 = null, t0 = 0;
