@@ -74,6 +74,19 @@ Paneli kullanacak her kişinin bir GitHub hesabı olmalı. GitHub'da depo → **
 
 Netlify'da **Domain management** → **Add a domain**. Üniversiteden `efot.ege.edu.tr` gibi bir alt alan adı alırsanız ya da `efot.com.tr` gibi bir adres satın alırsanız buradan bağlayıp ekrandaki yönergeleri izleyin. Netlify ücretsiz HTTPS sertifikasını kendisi ekler.
 
+## 7. Taslak → yayın düzeni (Netlify kredisi tasarrufu)
+
+Netlify'da her yayın (deploy) aylık krediden düşer. Bu yüzden kod ve tasarım değişiklikleri doğrudan `main`'e gönderilmez:
+
+1. Bütün değişiklikler önce **`taslak`** dalına (branch) gönderilir. Netlify yalnızca `main` dalını yayınlar, `taslak`'a gönderilenler siteyi değiştirmez ve kredi harcamaz.
+2. Değişiklikler önizleme sayfasından kontrol edilir.
+3. Hepsi hazır olunca `taslak` dalı tek seferde `main`'e birleştirilir (merge). Netlify yalnızca bir kez yayın yapar.
+
+Notlar:
+- Pull request açmayın. Netlify her pull request için ayrı bir önizleme yayını yapabilir.
+- Netlify'da **Site configuration → Build & deploy → Branches and deploy contexts** altında "Branch deploys" ayarı **"Deploy only the production branch"** olarak kalmalı. Aksi halde `taslak` da ayrıca yayınlanır.
+- Yönetim panelinden (`/admin`) yapılan değişiklikler doğrudan `main`'e gider ve her **Yayınla** bir Netlify yayını demektir. Panelde birkaç değişikliği birlikte yapıp tek seferde yayınlamak kredi tasarrufu sağlar.
+
 ---
 
 **Not:** Siteyi bilgisayarınızda `index.html`'e çift tıklayarak açarsanız içerik görünmez; bu normaldir. İçerik ayrı dosyalardan yüklendiği için site yalnızca yayındayken (Netlify) doğru çalışır.
