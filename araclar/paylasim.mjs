@@ -1,19 +1,23 @@
 // ─────────────────────────────────────────────────────────────
-// Netlify her yayında bu betiği çalıştırır (netlify.toml → build.command).
+// Her yayında çalışır (Cloudflare: wrangler.jsonc → build, Netlify: netlify.toml).
 // İçerik dosyalarından şunları üretir:
 //   • /sergiler/<ad>/, /portfolyo/<ad>/, /dergiler/<ad>/ paylaşım sayfaları:
 //     WhatsApp, Instagram, X gibi yerlerde bağlantı kendi afişi/fotoğrafı ve
 //     adıyla görünür; ziyaretçi sayfaya girince sitedeki ilgili bölüme geçer.
 //   • sitemap.xml ve robots.txt
+//   • _headers içindeki güvenlik kuralının import map özeti (index.html değişirse yenilenir)
 // Üretilen dosyalar depoya yazılmaz (.gitignore), her yayında yeniden oluşur.
 // Elle çalıştırmak için:  URL=https://alanadiniz node araclar/paylasim.mjs
 // ─────────────────────────────────────────────────────────────
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SITE = (process.env.URL || process.env.SITE_URL || '').replace(/\/$/, '');
+// Adres verilmezse panel ayarındaki base_url kullanılır (Cloudflare URL değişkeni vermez)
+const panelAdresi = () => { const m = /^\s*base_url:\s*(\S+)/m.exec(readFileSync(join(ROOT, 'admin', 'config.yml'), 'utf8')); return m ? m[1] : ''; };
+const SITE = (process.env.URL || process.env.SITE_URL || panelAdresi()).replace(/\/$/, '');
 const ADI = 'Ege Üniversitesi Fotoğraf Topluluğu';
 const VARSAYILAN_ACIKLAMA = 'Ege Üniversitesi Fotoğraf Topluluğu (EFOT) — 1985’ten beri fotoğrafı sevdirmek ve yaygınlaştırmak için bir aradayız.';
 
@@ -60,7 +64,6 @@ ${gorsel ? `<meta property="og:image" content="${esc(abs(gorsel))}">
 </head>
 <body>
 <p><a href="${esc(hedef)}">${esc(baslik)}</a></p>
-<script>location.replace(${JSON.stringify(hedef)});</script>
 </body>
 </html>
 `;
@@ -124,3 +127,14 @@ ${yollar.map(y => `  <url><loc>${esc(SITE + y)}</loc><lastmod>${bugun}</lastmod>
   console.warn('URL tanımlı değil: sitemap.xml ve robots.txt üretilmedi, paylaşım görselleri göreli adresle yazıldı.');
 }
 console.log(`${uretilen.length} paylaşım sayfası üretildi${SITE ? ' (' + SITE + ')' : ''}.`);
+
+// index.html'deki import map satır içi olduğu için güvenlik kuralında (CSP) özetiyle tanıtılır
+{
+  const ana = readFileSync(join(ROOT, 'index.html'), 'utf8');
+  const harita = /<script type="importmap">([\s\S]*?)<\/script>/.exec(ana)[1];
+  const ozet = 'sha256-' + createHash('sha256').update(harita).digest('base64');
+  const yol = join(ROOT, '_headers'), eski = readFileSync(yol, 'utf8');
+  const yeni = eski.replace(/'sha256-[^']+'/g, `'${ozet}'`);
+  if(yeni !== eski){ writeFileSync(yol, yeni); console.log('_headers: import map özeti yenilendi.'); }
+  if(SITE && !ana.includes(`<link rel="canonical" href="${SITE}/">`)) console.warn('index.html içindeki canonical, og:url ve og:image adresleri ' + SITE + ' ile aynı değil; alan adı değiştiyse güncelleyin.');
+}
