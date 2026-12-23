@@ -1,0 +1,7 @@
+Stüdyo ürün modelleri — Khronos glTF Sample Assets (github.com/KhronosGroup/glTF-Sample-Assets)
+Dokular 1024 px WebP'ye küçültüldü; geometri değiştirilmedi.
+
+ayakkabi.glb  — MaterialsVariantsShoe, © Shopify, CC BY 4.0
+sise.glb      — WaterBottle, © Microsoft, CC0 1.0
+vazo.glb      — GlassVaseFlowers, Eric Chadwick ve Rico Cilliers, CC0 1.0
+kamera.glb    — AntiqueCamera, Maximilian Kamps (UX3D), CC0 1.0

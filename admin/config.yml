@@ -7,10 +7,8 @@ backend:
   name: github
   repo: haberefot-hue/efotege
   branch: main
-  # GitHub girişi sitenin kendi Cloudflare Worker'ı ile yapılır (src/giris.js).
-  # Alan adı değişirse aşağıdaki base_url da değiştirilmeli.
-  base_url: https://efotege.haber-efot.workers.dev
-  auth_endpoint: auth
+  # GitHub girişi Netlify üzerinden yapılır (Project configuration → Access & security → OAuth)
+  auth_scope: public_repo
   commit_messages:
     update: "{{collection}} güncellendi"
     uploadMedia: "Görsel yüklendi: {{path}}"
@@ -58,7 +56,7 @@ collections:
             label: Görevler
             label_singular: Görev
             widget: list
-            hint: Kasım 2027 sonuna kadar 53 haftalık görev hazır. Anasayfada tarihi bugünü kapsayan görev görünür; liste bitince görevler haftalık olarak baştan döner.
+            hint: Kasım 2027 sonuna kadar 53 haftalık görev hazır. Ana sayfada tarihi bugünü kapsayan görev görünür; liste bitince görevler haftalık olarak baştan döner.
             summary: "{{fields.baslangic}} — {{fields.baslik}}"
             fields:
               - { name: baslik, label: Görev adı, widget: string }
@@ -75,7 +73,7 @@ collections:
             label_singular: Kare
             widget: list
             required: false
-            hint: Etiketle paylaşılan karelerden seçtikleriniz. Anasayfada görevin altında görünür; en üstteki ilk sırada çıkar, en fazla 12 kare gösterilir. Liste boşken bölüm görünmez. Paylaşmadan önce fotoğrafın sahibinden izin alın.
+            hint: Etiketle paylaşılan karelerden seçtikleriniz. Ana sayfada görevin altında görünür; en üstteki ilk sırada çıkar, en fazla 12 kare gösterilir. Liste boşken bölüm görünmez. Paylaşmadan önce fotoğrafın sahibinden izin alın.
             summary: "{{fields.uye}} — {{fields.gorev}}"
             fields:
               - { name: foto, label: Fotoğraf, widget: image }
@@ -92,7 +90,7 @@ collections:
             label: Baskılar
             label_singular: Baskı
             widget: list
-            hint: Üyelerin EFOT karanlık odasında bastığı baskılar. Anasayfada kırmızı bir bantta görünür; en fazla 9 baskı gösterilir. Liste boşken bölüm görünmez. Baskıyı düz ışıkta, kâğıdın tamamı görünecek şekilde fotoğraflayın.
+            hint: Üyelerin EFOT karanlık odasında bastığı baskılar. Ana sayfada kırmızı bir bantta görünür; en fazla 9 baskı gösterilir. Liste boşken bölüm görünmez. Baskıyı düz ışıkta, kâğıdın tamamı görünecek şekilde fotoğraflayın.
             summary: "{{fields.baslik}} — {{fields.uye}}"
             fields:
               - { name: foto, label: Baskının fotoğrafı, widget: image }
@@ -180,7 +178,7 @@ collections:
 
       # ── ANASAYFA ────────────────────────────────────────────
       - name: anasayfa
-        label: Anasayfa ve site ayarları
+        label: Ana sayfa ve site ayarları
         file: content/anasayfa.json
         fields:
           - { name: sayac_kodu, label: Ziyaretçi sayacı (GoatCounter kodu), widget: string, required: false, hint: "goatcounter.com'da ücretsiz hesap açarken seçtiğiniz kod. Örn. hesabınız efot.goatcounter.com ise yalnızca efot yazın. Boşken sayaç çalışmaz; çerez kullanmaz." }
@@ -188,7 +186,7 @@ collections:
             label: Arka plan fotoğrafları
             label_singular: Fotoğraf
             widget: list
-            hint: Anasayfanın üst kısmında sırayla (7 saniyede bir; ziyaretçi "Sonraki kare" ile de ilerletebilir) değişen fotoğraflar. Yatay fotoğraflar en iyi sonucu verir.
+            hint: Ana sayfanın üst kısmında sırayla (7 saniyede bir; ziyaretçi "Sonraki kare" ile de ilerletebilir) değişen fotoğraflar. Yatay fotoğraflar en iyi sonucu verir.
             field: { name: foto, label: Fotoğraf, widget: image }
 
       # ── ETKİNLİKLER ─────────────────────────────────────────
@@ -211,9 +209,12 @@ collections:
                 widget: list
                 summary: "{{fields.baslik}}"
                 fields:
-                  - { name: etiket, label: Etiket, widget: string, hint: "Soldaki küçük etiket. Örn. Başlangıç, Analog" }
+                  - { name: etiket, label: Etiket, widget: string, hint: "Kartın üstündeki küçük sarı etiket. Örn. Başlangıç, Analog" }
                   - { name: baslik, label: Başlık, widget: string }
+                  - { name: tarih, label: Tarih, widget: string, required: false, hint: "Serbest yazı. Örn. 24 Nisan 2026, Her yıl ekim" }
                   - { name: aciklama, label: Açıklama, widget: text, required: false }
+                  - { name: gorsel, label: Görsel, widget: image, required: false, hint: "Kartın üstünde 4:5 oranında görünür" }
+                  - { name: baglanti, label: Instagram bağlantısı, widget: string, required: false, hint: "Paylaşımın adresi. Kartta 'Instagram’da gör' bağlantısı çıkar" }
 
       # ── BÜLTEN ──────────────────────────────────────────────
       - name: bulten

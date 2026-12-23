@@ -8,7 +8,7 @@ import { KATEGORILER, KONULAR, SOZLUK } from './rehber-icerik.js';
 import { TESTLER } from './rehber-test.js';
 
 const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+import { esc } from './ortak.js';
 const TERIM = Object.fromEntries(SOZLUK.map(t => [t.id, t]));
 const KONU = Object.fromEntries(KONULAR.map(k => [k.slug, k]));
 const katAd = id => (KATEGORILER.find(k => k.id === id) || {}).ad || '';

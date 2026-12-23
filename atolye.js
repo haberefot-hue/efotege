@@ -3,37 +3,12 @@
 // Gerçek ölçülerle (metre) kurulmuş bir sokak sahnesi, ince mercek formülleriyle
 // hesaplanan alan derinliği, deklanşör süresince gerçekten hareket eden bisikletli,
 // ISO'ya bağlı gren ve ışık ölçerle hesaplanan pozlama.
-// Sayfa açılınca index.html bu dosyayı yükler: import('./atolye.js').then(m => m.baslat())
+// Bu dosya bir çizim kütüphanesidir: kamera.js, "Alan derinliği ve kamera" bölümünün Fotoğraf ve 3B sokak
+// görünümleri için gerektiğinde yükler. Arayüz kamera.js'tedir.
 // ─────────────────────────────────────────────────────────────
 import * as THREE from './vendor/three.module.min.js';
-
-const SENSOR_W = 36;   // mm, tam kare (35 mm film)
-const SENSOR_H = 24;
-const COC = 0.03;      // mm, tam kare için kabul edilen bulanıklık dairesi
-const BISIKLET_HIZ = 6.5;   // m/sn, yaklaşık 23 km/sa
-
-const ISO = [100, 200, 400, 800, 1600, 3200, 6400, 12800];
-const DIYAFRAM = [1.4, 2, 2.8, 4, 5.6, 8, 11, 16, 22];
-// enstantane: [etiket, saniye]
-const ND_AD = { 3: 8, 6: 64, 10: '1000' };
-const ENSTANTANE = [
-  ['1/4000', 1/4000], ['1/2000', 1/2000], ['1/1000', 1/1000], ['1/500', 1/500], ['1/250', 1/250], ['1/125', 1/125],
-  ['1/60', 1/60], ['1/30', 1/30], ['1/15', 1/15], ['1/8', 1/8], ['1/4', 1/4], ['1/2', 1/2], ['1"', 1], ['2"', 2], ['4"', 4], ['8"', 8], ['15"', 15], ['30"', 30]
-];
-const ISIK = {
-  gunes:  { ad: 'Güneşli öğle',     ev: 15, gok: 0x8fb6dc, sis: 0xb8cde0, gunes: 3.4, gunesRenk: 0xfff4e2, gunesYon: [-0.45, 1, 0.35], hemi: 0.9, hemiGok: 0xbfd8f0, hemiYer: 0x6b6258, kazanc: 0.62, lamba: 0 },
-  bulut:  { ad: 'Kapalı hava',      ev: 12, gok: 0xbcc3ca, sis: 0xc4cad0, gunes: 0.55, gunesRenk: 0xe8eef4, gunesYon: [-0.2, 1, 0.3], hemi: 2.3, hemiGok: 0xdfe6ee, hemiYer: 0x6f6a64, kazanc: 0.62, lamba: 0 },
-  aksam:  { ad: 'Gün batımı',       ev: 10, gok: 0xe8a56c, sis: 0xd59a72, gunes: 2.4, gunesRenk: 0xffb36b, gunesYon: [-1, 0.18, -0.35], hemi: 0.75, hemiGok: 0xf0b48a, hemiYer: 0x4a3c36, kazanc: 0.8, lamba: 0.4 },
-  alaca:  { ad: 'Alacakaranlık',    ev: 7,  gok: 0x3b4a6e, sis: 0x46557a, gunes: 0.12, gunesRenk: 0x9fb0d8, gunesYon: [-1, 0.05, -0.4], hemi: 0.9, hemiGok: 0x6d7fb0, hemiYer: 0x24232a, kazanc: 1.5, lamba: 1 },
-  gece:   { ad: 'Gece, sokak lambaları', ev: 4, gok: 0x0b1020, sis: 0x101626, gunes: 0, gunesRenk: 0x8090c0, gunesYon: [0.3, 1, 0.2], hemi: 0.12, hemiGok: 0x34405e, hemiYer: 0x111014, kazanc: 3.2, lamba: 1 }
-};
-
-const $ = id => document.getElementById(id);
-const tr = (n, d = 1) => Number(n).toLocaleString('tr-TR', { maximumFractionDigits: d, minimumFractionDigits: 0 });
-const fStr = n => 'f/' + String(n).replace('.', ',');
-
-// ── Sahne ────────────────────────────────────────────────────
-function rnd(seed){ let t = seed >>> 0; return () => { t += 0x6D2B79F5; let r = Math.imul(t ^ t >>> 15, 1 | t); r ^= r + Math.imul(r ^ r >>> 7, 61 | r); return ((r ^ r >>> 14) >>> 0) / 4294967296; }; }
+import { SENSOR_W, SENSOR_H, BISIKLET_HIZ, ISIK, rnd } from './atolye-hesap.js';
+import { QUAD_VS, DOF_FS, SON_FS, HAREKET_FS, FOTO_DOF_FS, FOTO_SON_FS, LENS_YUZEY_VS, LENS_ZEMIN_VS, LENS_YUZEY_FS } from './atolye-golgelendirici.js';
 
 function pencereDokusu(gece){
   const c = document.createElement('canvas'); c.width = 128; c.height = 128;
@@ -188,64 +163,6 @@ function sahneKur(){
   return { sahne, model, bisiklet, isikAyarla };
 }
 
-// ── Görüntü işleme: alan derinliği + çekim sonrası ───────────
-const QUAD_VS = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
-const DOF_FS = `
-precision highp float;
-varying vec2 vUv;
-uniform sampler2D tColor; uniform sampler2D tDepth;
-uniform vec2 res; uniform float near, far, S, F, N, maxR, sensorW;
-float uzaklik(vec2 uv){ float d = texture2D(tDepth, uv).x; return (near * far) / (far - d * (far - near)); }
-// ince mercek: sensör üzerindeki bulanıklık dairesinin yarıçapı (piksel)
-float coc(float D){
-  float f = F / 1000.0;
-  float c = (f * f * abs(D - S)) / (N * D * max(S - f, 1e-4)) * 1000.0;   // mm
-  return min(c / sensorW * res.x * 0.5, maxR);
-}
-void main(){
-  float Dc = uzaklik(vUv), cc = coc(Dc);
-  vec3 c0 = texture2D(tColor, vUv).rgb;
-  if(cc < 0.6){ gl_FragColor = vec4(c0, 1.0); return; }
-  vec3 sum = c0; float ws = 1.0;
-  const int NS = 72; const float GA = 2.39996323;
-  for(int i = 0; i < NS; i++){
-    float r = sqrt((float(i) + 0.5) / float(NS)) * cc;
-    float a = float(i) * GA;
-    vec2 o = vec2(cos(a), sin(a)) * r;
-    vec2 uv = vUv + o / res;
-    float Ds = uzaklik(uv); float cs = coc(Ds);
-    float reach = Ds > Dc ? min(cs, cc) : cs;    // arka plan, netteki ön planın üstüne taşmaz
-    float w = clamp(reach - r + 1.0, 0.0, 1.0);
-    sum += texture2D(tColor, uv).rgb * w; ws += w;
-  }
-  gl_FragColor = vec4(sum / ws, 1.0);
-}`;
-const SON_FS = `
-precision highp float;
-varying vec2 vUv;
-uniform sampler2D tColor; uniform vec2 res, titreme; uniform float poz, gren, tohum, doygunluk;
-float hash(vec2 p){ p = fract(p * vec2(443.897, 441.423)); p += dot(p, p.yx + 19.19); return fract((p.x + p.y) * p.x); }
-vec3 aces(vec3 x){ return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }
-void main(){
-  vec3 col = vec3(0.0);
-  if(length(titreme) > 0.5){
-    for(int i = 0; i < 16; i++){ float t = float(i) / 15.0 - 0.5; vec2 o = titreme * t + vec2(0.0, titreme.x * 0.18 * (t * t * 4.0 - 0.33)); col += texture2D(tColor, vUv + o / res).rgb; }
-    col /= 16.0;
-  } else col = texture2D(tColor, vUv).rgb;
-  col *= poz;
-  col = aces(col * 1.35);
-  float v = length((vUv - 0.5) * vec2(1.0, res.y / res.x)) * 1.35;
-  col *= mix(1.0, 0.8, smoothstep(0.35, 1.0, v));
-  col = pow(col, vec3(1.0 / 2.2));
-  float l = dot(col, vec3(0.299, 0.587, 0.114));
-  vec2 p = floor(vUv * res) + tohum;
-  float n = hash(p) - 0.5;
-  vec3 nc = vec3(hash(p + 17.0), hash(p + 41.0), hash(p + 73.0)) - 0.5;
-  float a = gren * (1.25 - l * 0.7);
-  col += a * (n * 1.1 + nc * 0.5);
-  col = mix(vec3(l), col, doygunluk);
-  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
-}`;
 
 class SanalKamera {
   constructor(canvas, kur = sahneKur){
@@ -341,15 +258,6 @@ function webglVar(){
   try{ const c = document.createElement('canvas'); return !!(c.getContext('webgl2')); }catch(e){ return false; }
 }
 
-// alan derinliği hesapları (metre)
-function alanDerinligi(Fmm, N, S){
-  const f = Fmm / 1000, c = COC / 1000;
-  const H = f * f / (N * c) + f;
-  const yakin = S * (H - f) / (H + S - 2 * f);
-  const uzak = S < H ? S * (H - f) / (H - S) : Infinity;
-  return { H, yakin, uzak, toplam: uzak - yakin };
-}
-const metre = m => !isFinite(m) ? 'sonsuz' : m < 1 ? tr(m * 100, 0) + ' cm' : m < 10 ? tr(m, 2) + ' m' : tr(m, 1) + ' m';
 
 // ── Fotoğraf üzerinden pozlama (Gemini / Nano Banana ile üretilen kare) ──
 // Her yer net çekilmiş bir fotoğraf, aynı kareye oturan derinlik haritası, bisikletli
@@ -364,80 +272,6 @@ const FOTO_KOK = 'images/atolye/';
 const FOTO_ODAK = 5;          // m, modelin uzaklığı
 const FOTO_MODEL_GRI = 0.72;  // derinlik haritasında modelin değeri
 
-const HAREKET_FS = `
-precision highp float;
-varying vec2 vUv;
-uniform sampler2D tFoto, tBos, tMaske; uniform float yol;   // yol: bisikletlinin kaydığı mesafe (uv)
-vec3 lin(vec3 c){ return pow(c, vec3(2.2)); }
-void main(){
-  if(yol < 0.0008){ gl_FragColor = vec4(lin(texture2D(tFoto, vUv).rgb), 1.0); return; }
-  vec3 C = vec3(0.0); float A = 0.0;
-  const int NS = 48;
-  for(int i = 0; i < NS; i++){
-    float t = (float(i) + 0.5) / float(NS) - 0.5;
-    vec2 uv = vUv - vec2(yol * t, 0.0);
-    float m = texture2D(tMaske, uv).r;
-    C += lin(texture2D(tFoto, uv).rgb) * m; A += m;
-  }
-  C /= float(NS); A /= float(NS);
-  gl_FragColor = vec4(lin(texture2D(tBos, vUv).rgb) * (1.0 - A) + C, 1.0);
-}`;
-const FOTO_DOF_FS = `
-precision highp float;
-varying vec2 vUv;
-uniform sampler2D tColor, tDerinlik;
-uniform vec2 res; uniform float S, F, N, maxR, sensorW, gri;
-float uzaklik(vec2 uv){ float g = texture2D(tDerinlik, uv).r; return clamp(S * gri / max(g, 0.004), 1.0, 2000.0); }
-float coc(float D){
-  float f = F / 1000.0;
-  float c = (f * f * abs(D - S)) / (N * D * max(S - f, 1e-4)) * 1000.0;
-  return min(c / sensorW * res.x * 0.5, maxR);
-}
-void main(){
-  float Dc = uzaklik(vUv), cc = coc(Dc);
-  vec3 c0 = texture2D(tColor, vUv).rgb;
-  if(cc < 0.6){ gl_FragColor = vec4(c0, 1.0); return; }
-  vec3 sum = c0; float ws = 1.0;
-  const int NS = 96; const float GA = 2.39996323;
-  for(int i = 0; i < NS; i++){
-    float r = sqrt((float(i) + 0.5) / float(NS)) * cc;
-    float a = float(i) * GA;
-    vec2 uv = vUv + vec2(cos(a), sin(a)) * r / res;
-    float Ds = uzaklik(uv); float cs = coc(Ds);
-    float reach = Ds > Dc ? min(cs, cc) : cs;
-    float w = clamp(reach - r + 1.0, 0.0, 1.0);
-    vec3 s = texture2D(tColor, uv).rgb;
-    w *= 1.0 + 2.0 * smoothstep(0.6, 1.0, max(s.r, max(s.g, s.b)));   // parlak noktalar bokeh'te öne çıkar
-    sum += s * w; ws += w;
-  }
-  gl_FragColor = vec4(sum / ws, 1.0);
-}`;
-const FOTO_SON_FS = `
-precision highp float;
-varying vec2 vUv;
-uniform sampler2D tColor; uniform vec2 res, titreme; uniform float poz, gren, tohum, doygunluk;
-float hash(vec2 p){ p = fract(p * vec2(443.897, 441.423)); p += dot(p, p.yx + 19.19); return fract((p.x + p.y) * p.x); }
-vec3 omuz(vec3 x){ return mix(x, 0.8 + 0.2 * (1.0 - exp(-(x - 0.8) / 0.2)), step(0.8, x)); }
-void main(){
-  vec3 col = vec3(0.0);
-  if(length(titreme) > 0.5){
-    for(int i = 0; i < 20; i++){ float t = float(i) / 19.0 - 0.5; vec2 o = titreme * t + vec2(0.0, titreme.x * 0.18 * (t * t * 4.0 - 0.33)); col += texture2D(tColor, vUv + o / res).rgb; }
-    col /= 20.0;
-  } else col = texture2D(tColor, vUv).rgb;
-  col *= poz;
-  float tepe = max(col.r, max(col.g, col.b));
-  col = omuz(col);
-  col = mix(col, vec3(1.0), smoothstep(1.0, 3.5, tepe) * 0.9);   // patlayan alanlar beyaza döner
-  col = pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2));
-  float l = dot(col, vec3(0.299, 0.587, 0.114));
-  vec2 p = floor(vUv * res) + tohum;
-  float n = hash(p) - 0.5;
-  vec3 nc = vec3(hash(p + 17.0), hash(p + 41.0), hash(p + 73.0)) - 0.5;
-  float a = gren * (1.25 - l * 0.7);
-  col += a * (n * 1.1 + nc * 0.5);
-  col = mix(vec3(l), col, doygunluk);
-  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
-}`;
 
 const FILTRE_VAR = (() => { try{ const g = document.createElement('canvas').getContext('2d'); if(!('filter' in g)) return false; g.filter = 'blur(2px)'; return g.filter === 'blur(2px)'; }catch(_){ return false; } })();
 // WebGL olmadan: aynı fotoğraflar, pozlama parlaklıkla, alan derinliği bulanıklıkla yaklaşık gösterilir
@@ -541,35 +375,6 @@ class FotoKamera {
 // bisikletli kendi uzaklıklarına yerleştirilmiş kesik fotoğraflardır.
 const LENS = { nx: 317, ny: 213, adim: 4, W: 1264, H: 848, f: 553.0, ufukY: 430, merkezX: 632, h: 1.7, kamZ: 5.0,
   yakinOlcek: 0.315, yakinX: 433, yakinY: 291 };
-const LENS_YUZEY_VS = `
-varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
-const LENS_ZEMIN_VS = `
-varying vec2 vUv; varying vec3 vDunya;
-void main(){ vUv = uv; vec4 w = modelMatrix * vec4(position, 1.0); vDunya = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
-const LENS_YUZEY_FS = `
-precision highp float;
-varying vec2 vUv; varying vec3 vDunya;
-uniform sampler2D tGenis, tYakin, tMaske, tAyrinti; uniform vec4 kutu;   // kutu: yakın karenin geniş karedeki yeri (u0, v0, u1, v1)
-uniform float maskeli, ayrinti;
-vec3 lin(vec3 c){ return pow(c, vec3(2.2)); }
-void main(){
-  if(maskeli > 0.5 && texture2D(tMaske, vUv).r < 0.5) discard;
-  vec3 c = texture2D(tGenis, vUv).rgb;
-  vec2 q = (vUv - kutu.xy) / (kutu.zw - kutu.xy);
-  if(q.x > 0.0 && q.x < 1.0 && q.y > 0.0 && q.y < 1.0){
-    vec2 k = min(q, 1.0 - q);
-    float w = smoothstep(0.0, 0.06, min(k.x * 1.5, k.y));
-    c = mix(c, texture2D(tYakin, q).rgb, w);
-  }
-  // kameraya yakın kaldırım: geniş karenin düşük çözünürlüğünü, Gemini'nin ürettiği kaldırım dokusunun ince ayrıntısıyla destekle
-  if(ayrinti > 0.5 && vDunya.y < 0.12){
-    float yakinlik = smoothstep(-7.0, -0.5, vDunya.z) * (1.0 - smoothstep(0.02, 0.12, vDunya.y));
-    float d = texture2D(tAyrinti, vDunya.xz * 0.55).r * 2.0;
-    vec3 yumusak = texture2D(tGenis, vUv, 2.5).rgb;   // gerilmiş çizgileri at, yalnızca rengi ve tonu koru
-    c = mix(c, yumusak * d, 0.85 * yakinlik);
-  }
-  gl_FragColor = vec4(lin(c), 1.0);
-}`;
 
 function fotoSahneKur(hazir){
   const sahne = new THREE.Scene();
@@ -662,208 +467,7 @@ function fotoSahneKur(hazir){
   return { sahne, model, bisiklet, isikAyarla, foto: true };
 }
 
-// ── Histogram: çekilen karenin parlaklık ve renk dağılımı ─────
-const histKucuk = document.createElement('canvas'); histKucuk.width = 480; histKucuk.height = 320;
-const HIST = (() => { try{ return Object.assign({ acik: true, mod: 'L', patlak: false }, JSON.parse(localStorage.getItem('efot-hist') || '{}')); }catch(_){ return { acik: true, mod: 'L', patlak: false }; } })();
-const histKaydet = () => { try{ localStorage.setItem('efot-hist', JSON.stringify(HIST)); }catch(_){} };
-function histogram(kaynak){
-  const g = histKucuk.getContext('2d', { willReadFrequently: true });
-  g.drawImage(kaynak, 0, 0, histKucuk.width, histKucuk.height);
-  const img = g.getImageData(0, 0, histKucuk.width, histKucuk.height), v = img.data;
-  const R = new Float32Array(128), G = new Float32Array(128), B = new Float32Array(128), L = new Float32Array(128);
-  let sol = 0, sag = 0; const n = v.length / 4;
-  // patlama haritası
-  const pc = $('poz-patlak'); let pd = null;
-  if(HIST.patlak){ pc.width = histKucuk.width; pc.height = histKucuk.height; pd = pc.getContext('2d').createImageData(pc.width, pc.height); }
-  for(let i = 0; i < v.length; i += 4){
-    const r = v[i], gg = v[i + 1], b = v[i + 2], l = 0.2126 * r + 0.7152 * gg + 0.0722 * b;
-    R[r >> 1]++; G[gg >> 1]++; B[b >> 1]++; L[Math.min(127, l / 2 | 0)]++;
-    const ks = l <= 4, kp = r >= 250 || gg >= 250 || b >= 250;
-    if(ks) sol++; if(kp) sag++;
-    if(pd){ if(kp){ pd.data[i] = 255; pd.data[i + 1] = 40; pd.data[i + 2] = 40; pd.data[i + 3] = 190; } else if(ks){ pd.data[i] = 40; pd.data[i + 1] = 120; pd.data[i + 2] = 255; pd.data[i + 3] = 170; } }
-  }
-  if(pd) pc.getContext('2d').putImageData(pd, 0, 0);
-  pc.hidden = !HIST.patlak;
-  const ps = sol / n * 100, pg = sag / n * 100;
-  const yaz = (el, p, ad) => { el.textContent = p > 0.3 ? ad + ' %' + tr(p, p < 10 ? 1 : 0) : ''; el.className = p > 0.3 ? 'uyari' : ''; };
-  yaz($('poz-hist-sol'), ps, 'Kararan'); yaz($('poz-hist-sag'), pg, 'Patlayan');
-  if(!HIST.acik) return;
-  const c = $('poz-hist-c'), x = c.getContext('2d'), W = c.width, H = c.height;
-  let tepe = 1; for(let k = 1; k < 127; k++) tepe = Math.max(tepe, L[k], HIST.mod === 'RGB' ? Math.max(R[k], G[k], B[k]) : 0);
-  const yol = (A, renk, dolu) => {
-    x.beginPath(); x.moveTo(0, H);
-    for(let k = 0; k < 128; k++){ x.lineTo(k / 127 * W, H - Math.min(1, A[k] / tepe) * (H - 4)); }
-    x.lineTo(W, H); x.closePath();
-    if(dolu){ x.fillStyle = renk; x.fill(); } else { x.strokeStyle = renk; x.lineWidth = 2; x.stroke(); }
-  };
-  x.clearRect(0, 0, W, H);
-  x.fillStyle = 'rgba(255,255,255,.04)'; x.fillRect(0, 0, W, H);
-  x.strokeStyle = 'rgba(255,255,255,.1)'; x.lineWidth = 1;
-  for(let k = 1; k < 5; k++){ x.beginPath(); x.moveTo(k * W / 5, 0); x.lineTo(k * W / 5, H); x.stroke(); }   // 5 bölge: siyah, gölge, orta, açık, beyaz
-  if(HIST.mod === 'RGB'){
-    x.globalCompositeOperation = 'lighter';
-    yol(R, 'rgba(255,70,60,.55)', true); yol(G, 'rgba(70,220,90,.55)', true); yol(B, 'rgba(70,130,255,.55)', true);
-    x.globalCompositeOperation = 'source-over';
-    yol(L, 'rgba(244,239,230,.8)', false);
-  } else {
-    yol(L, 'rgba(244,239,230,.85)', true);
-  }
-  if(ps > 0.3){ x.fillStyle = '#5aa0ff'; x.fillRect(0, 0, 4, H); }
-  if(pg > 0.3){ x.fillStyle = '#ff7a59'; x.fillRect(W - 4, 0, 4, H); }
-}
 
-// ── 1. Pozlama üçgeni ────────────────────────────────────────
-function pozlamaBolumu(){
-  const ISIK = FOTO_ISIK;
-  const d = { mod: 'M', iso: 0, n: 4, t: 5, isik: 'gunduz', tripod: false, nd: 0 };
-  let cam;
-  try{ if(!webglVar()) throw new Error('webgl2 yok'); cam = new FotoKamera($('poz-canvas'), () => guncelle()); }
-  catch(e){ console.warn('Atölye 2B görünümde', e); cam = new FotoKamera2B($('poz-canvas'), () => guncelle()); $('poz-canvas').closest('.lab-view').classList.add('basit'); $('poz-canvas').insertAdjacentHTML('afterend', '<p class="lab-basit-not" title="Gizlemek için dokunun">Basit görünüm: bu tarayıcıda WebGL kapalı (iPhone\'da Kilitleme Modu), pozlama ve netlik yaklaşık.</p>'); }
-  // telefonda histogram, sabit kalan karenin altına değil ayarların başına taşınır
-  const telefon = matchMedia('(max-width:700px)'), histYer = () => { const h = $('poz-hist'), fig = $('poz-canvas').closest('.lab-view'), ctl = fig.parentNode.querySelector('.lab-ctl'); if(telefon.matches){ if(h.parentNode !== ctl) ctl.prepend(h); } else if(h.parentNode !== fig) fig.append(h); };
-  histYer(); telefon.addEventListener ? telefon.addEventListener('change', histYer) : telefon.addListener(histYer);
-  cam.hazir.catch(() => { $('poz-canvas').closest('.lab-view').insertAdjacentHTML('beforeend', '<p class="empty-note lab-hata">Fotoğraflar yüklenemedi. Bağlantınızı kontrol edip sayfayı yenileyin.</p>'); });
-  const evAyar = () => Math.log2(DIYAFRAM[d.n] ** 2 / ENSTANTANE[d.t][1]) - Math.log2(ISO[d.iso] / 100) + d.nd;
-  const ofset = () => ISIK[d.isik].ev - evAyar();
-  function oto(){
-    // A: enstantaneyi, S: diyaframı ışık ölçere göre ayarla
-    const hedefEv = ISIK[d.isik].ev + Math.log2(ISO[d.iso] / 100) - d.nd;
-    if(d.mod === 'A'){
-      let en = 0, fark = 1e9;
-      ENSTANTANE.forEach(([, s], i) => { const f = Math.abs(Math.log2(DIYAFRAM[d.n] ** 2 / s) - hedefEv); if(f < fark){ fark = f; en = i; } });
-      d.t = en;
-    } else if(d.mod === 'S'){
-      let en = 0, fark = 1e9;
-      DIYAFRAM.forEach((N, i) => { const f = Math.abs(Math.log2(N * N / ENSTANTANE[d.t][1]) - hedefEv); if(f < fark){ fark = f; en = i; } });
-      d.n = en;
-    }
-  }
-  const inp = { iso: $('poz-iso'), n: $('poz-n'), t: $('poz-t') };
-  inp.iso.max = ISO.length - 1; inp.n.max = DIYAFRAM.length - 1; inp.t.max = ENSTANTANE.length - 1;
-  let bekle = 0;
-  function guncelle(){
-    oto();
-    inp.iso.value = d.iso; inp.n.value = d.n; inp.t.value = d.t;
-    inp.n.disabled = d.mod === 'S'; inp.t.disabled = d.mod === 'A';
-    $('poz-iso-v').textContent = 'ISO ' + ISO[d.iso];
-    $('poz-n-v').textContent = fStr(DIYAFRAM[d.n]);
-    $('poz-t-v').textContent = ENSTANTANE[d.t][0] + (ENSTANTANE[d.t][1] >= 1 ? '' : ' sn');
-    document.querySelectorAll('[data-poz-mod]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pozMod === d.mod));
-    document.querySelectorAll('[data-isik]').forEach(b => b.setAttribute('aria-pressed', b.dataset.isik === d.isik));
-    $('poz-tripod').setAttribute('aria-checked', d.tripod);
-    document.querySelectorAll('[data-nd]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.nd === d.nd));
-    const o = ofset(), oc = Math.max(-3, Math.min(3, o));
-    $('poz-olcer-ok').style.left = ((oc + 3) / 6 * 100) + '%';
-    $('poz-olcer-v').textContent = Math.abs(o) < 0.17 ? 'Doğru pozlama' : (o > 0 ? '+' : '−') + tr(Math.abs(o), 1) + ' durak ' + (o > 0 ? 'fazla ışık' : 'az ışık');
-    $('poz-olcer').dataset.durum = Math.abs(o) < 0.5 ? 'iyi' : Math.abs(o) < 2 ? 'orta' : 'kotu';
-    notlar(o);
-    cancelAnimationFrame(bekle);
-    bekle = requestAnimationFrame(() => {
-      Object.assign(cam.p, { N: DIYAFRAM[d.n], t: ENSTANTANE[d.t][1], iso: ISO[d.iso], isik: d.isik, tripod: d.tripod, nd: d.nd });
-      if(!cam.ciz()){ if(cam.doku['derinlik.webp']) cam.isikYukle(d.isik).then(() => guncelle()); }
-      else histogram($('poz-canvas'));
-    });
-  }
-  function notlar(o){
-    const N = DIYAFRAM[d.n], t = ENSTANTANE[d.t][1], iso = ISO[d.iso];
-    const dof = alanDerinligi(50, N, FOTO_ODAK);
-    $('not-n').textContent = N <= 2
-      ? `${fStr(N)} çok geniş bir açıklık: bol ışık girer, alan derinliği çok sığdır. Yalnızca model net; arkadaki lambalar ve binalar yumuşak lekelere dönüşür. Net alan ${metre(dof.yakin)} ile ${metre(dof.uzak)} arasında.`
-      : N <= 5.6
-      ? `${fStr(N)} orta bir açıklık: model net, arka plan hâlâ biraz yumuşak. Net alan ${metre(dof.yakin)} ile ${metre(dof.uzak)} arasında.`
-      : `${fStr(N)} küçük bir açıklık: az ışık girer ama sahnenin büyük kısmı nettir. Net alan ${metre(dof.yakin)} ile ${metre(dof.uzak)} arasında.`;
-    const titreme = !d.tripod && t > 1 / 75;
-    $('not-t').textContent = t <= 1/500
-      ? `${ENSTANTANE[d.t][0]} sn çok kısa: bisikletli hareketin ortasında donar. Karşılığında sensöre daha az ışık ulaşır.`
-      : t <= 1/60
-      ? `${ENSTANTANE[d.t][0]} sn: bisikletli bu sürede ${tr(BISIKLET_HIZ * t * 100, 0)} cm yol alır, hafif bir hareket izi başlar.`
-      : `${ENSTANTANE[d.t][0]}${t < 1 ? ' sn' : ''}: deklanşör açıkken bisikletli ${metre(BISIKLET_HIZ * t)} yol alır ve fotoğrafta bir iz olarak kalır.` + (titreme ? ' Makine elde olduğu için bütün kare titremeden bulanıklaştı; tripodu açıp farkı görün.' : (d.tripod ? ' Tripod sayesinde sabit olan her şey net kaldı.' : ''));
-    $('not-iso').textContent = iso <= 200
-      ? `ISO ${iso}: sensör en temiz hâlinde, gren neredeyse yok. Karşılığında bol ışık ister.`
-      : iso <= 1600
-      ? `ISO ${iso}: sensör ${iso / 100} kat hassas. Karanlıkta işe yarar, karanlık alanlarda hafif bir gren başlar.`
-      : `ISO ${iso}: sensör ${iso / 100} kat hassas. Gece çekmeyi mümkün kılar ama gren belirginleşir, renkler soluklaşır.`;
-    $('not-nd').textContent = !d.nd
-      ? 'Filtre yok. Gündüz uzun pozlama denerseniz kare beyaza patlar; bir ND filtre takıp yeniden deneyin.'
-      : `ND${ND_AD[d.nd]}: objektife giren ışığı ${ND_AD[d.nd]} kat, yani ${d.nd} durak azaltır. Renkleri değiştirmeyen koyu bir cam gibidir.` + (t >= 1
-        ? ` Bu sayede gündüz bile ${ENSTANTANE[d.t][0]} pozlayabildiniz: hareket eden her şey uzar, iz bırakır ya da silikleşir.` + (!d.tripod ? ' Bu sürede tripod şart.' : '')
-        : ' Enstantaneyi uzatın ya da diyaframı açın: uzun pozlama ya da güneşte geniş diyafram için kullanılır.');
-    $('poz-not-genel').textContent = Math.abs(o) < 0.5
-      ? 'Üç ayar dengede. Birini bir durak değiştirirseniz, pozlamayı korumak için bir başkasını ters yönde bir durak değiştirmeniz gerekir.'
-      : o > 0 ? 'Fotoğraf fazla ışık aldı: açık alanlar beyaza patlıyor. Enstantaneyi kısaltın, diyaframı kısın ya da ISO\'yu düşürün.'
-      : 'Fotoğraf az ışık aldı: karanlık alanlarda ayrıntı kayboluyor. Enstantaneyi uzatın, diyaframı açın ya da ISO\'yu yükseltin.';
-  }
-  inp.iso.addEventListener('input', e => { d.iso = +e.target.value; guncelle(); });
-  inp.n.addEventListener('input', e => { d.n = +e.target.value; guncelle(); });
-  inp.t.addEventListener('input', e => { d.t = +e.target.value; guncelle(); });
-  document.querySelectorAll('[data-nd]').forEach(b => b.addEventListener('click', () => { d.nd = +b.dataset.nd; guncelle(); }));
-  document.querySelectorAll('[data-poz-mod]').forEach(b => b.addEventListener('click', () => { d.mod = b.dataset.pozMod; guncelle(); }));
-  document.querySelectorAll('[data-isik]').forEach(b => b.addEventListener('click', () => { d.isik = b.dataset.isik; guncelle(); }));
-  $('poz-tripod').addEventListener('click', () => { d.tripod = !d.tripod; guncelle(); });
-  $('poz-dogru').addEventListener('click', () => {
-    const m = d.mod; if(m === 'M'){ d.mod = 'A'; oto(); d.mod = 'M'; } guncelle();
-  });
-  const hb = $('poz-hist-bilgi'), hi = $('poz-hist-i'), ha = $('poz-hist-ac'), hg = $('poz-hist-govde'), hp = $('poz-patlak-g');
-  const histUygula = () => {
-    hg.hidden = !HIST.acik; ha.setAttribute('aria-expanded', HIST.acik);
-    document.querySelectorAll('[data-hist-mod]').forEach(b => b.setAttribute('aria-pressed', b.dataset.histMod === HIST.mod));
-    hp.setAttribute('aria-checked', HIST.patlak);
-    histKaydet(); if(cam.doku['derinlik.webp']) histogram($('poz-canvas'));
-  };
-  ha.addEventListener('click', () => { HIST.acik = !HIST.acik; histUygula(); });
-  document.querySelectorAll('[data-hist-mod]').forEach(b => b.addEventListener('click', () => { HIST.mod = b.dataset.histMod; HIST.acik = true; histUygula(); }));
-  hp.addEventListener('click', () => { HIST.patlak = !HIST.patlak; histUygula(); });
-  document.addEventListener('keydown', e => {
-    if((e.key === 'h' || e.key === 'H') && !e.metaKey && !e.ctrlKey && !e.altKey && location.hash.startsWith('#/atolye') && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){ HIST.acik = !HIST.acik; histUygula(); }
-  });
-  const histAc = ac => { hb.hidden = !ac; hi.setAttribute('aria-expanded', ac); if(ac) hb.querySelector('button.btn').focus(); };
-  hi.addEventListener('click', () => histAc(hb.hidden));
-  $('poz-hist-kapat').addEventListener('click', () => { histAc(false); hi.focus(); });
-  hb.addEventListener('keydown', e => { if(e.key === 'Escape'){ histAc(false); hi.focus(); } });
-  histUygula();
-  // ── Paylaşım kartı: çekilen kare, ayarları ve EFOT imzasıyla (Instagram için 4:5) ──
-  $('poz-paylas').addEventListener('click', async () => {
-    const b = $('poz-paylas'), eski = b.textContent; b.disabled = true; b.textContent = 'Hazırlanıyor…';
-    try{
-      const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
-      const g = c.getContext('2d'), kare = $('poz-canvas');
-      g.fillStyle = '#0b0b0b'; g.fillRect(0, 0, W, H);
-      const ph = Math.round(W * kare.height / kare.width);
-      g.drawImage(kare, 0, 0, W, ph);
-      await document.fonts.ready;
-      const yaz = (t, x, y, px, renk, kalin = true) => { g.font = `${kalin ? 700 : 400} ${px}px Adventor, system-ui, sans-serif`; g.fillStyle = renk; g.fillText(t, x, y); };
-      const N = DIYAFRAM[d.n], ten = ENSTANTANE[d.t][0] + (ENSTANTANE[d.t][1] >= 1 ? '' : ' sn');
-      const o = ofset(), olc = Math.abs(o) < 0.17 ? 'Doğru pozlama' : (o > 0 ? '+' : '−') + tr(Math.abs(o), 1) + ' durak ' + (o > 0 ? 'fazla ışık' : 'az ışık');
-      g.fillStyle = '#ffc61e'; g.fillRect(0, ph, W, 10);
-      const y0 = ph + 120;
-      const ayar = `${fStr(N)}   ${ten}   ISO ${ISO[d.iso]}` + (d.nd ? `   ND${ND_AD[d.nd]}` : '');
-      let px = 96; do { g.font = `700 ${px}px Adventor, system-ui, sans-serif`; px -= 4; } while(g.measureText(ayar).width > W - 128 && px > 40);
-      yaz(ayar, 64, y0, px + 4, '#f4efe6');
-      yaz(ISIK[d.isik].ad + ' · ' + olc + (d.tripod ? ' · tripod' : ''), 64, y0 + 70, 38, '#ffc61e', false);
-      const hc = $('poz-hist-c'); if(hc && HIST.acik){ g.fillStyle = 'rgba(244,239,230,.06)'; g.fillRect(64, y0 + 116, W - 128, 190); g.drawImage(hc, 64, y0 + 116, W - 128, 190); yaz('Histogram', 80, y0 + 146, 24, 'rgba(244,239,230,.7)', false); }
-      yaz('EFOT Atölye’de çektim', 64, H - 92, 44, '#f4efe6');
-      yaz(location.host ? location.host + ' · Atölye' : 'Ege Üniversitesi Fotoğraf Topluluğu', 64, H - 44, 30, 'rgba(244,239,230,.65)', false);
-      const logo = await new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = 'images/logo.png'; });
-      if(logo){ const lw = 210, lh = lw * logo.height / logo.width; g.filter = 'invert(1)'; g.drawImage(logo, W - 64 - lw, H - 40 - lh, lw, lh); g.filter = 'none'; }
-      const blob = await new Promise(ok => c.toBlob(ok, 'image/png'));
-      const dosya = new File([blob], 'efot-atolye-' + fStr(N).replace('/', '').replace(',', '-') + '.png', { type: 'image/png' });
-      if(navigator.canShare && navigator.canShare({ files: [dosya] })){
-        await navigator.share({ files: [dosya], title: 'EFOT Atölye', text: `${fStr(N)} · ${ten} · ISO ${ISO[d.iso]} — EFOT Atölye` });
-      } else {
-        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = dosya.name; document.body.append(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-      }
-    }catch(e){ if(!e || e.name !== 'AbortError') console.error(e); }
-    b.disabled = false; b.textContent = eski;
-  });
-  // açılışta doğru pozlamadan başla: değişiklikler ölçerde bu noktaya göre okunur
-  d.mod = 'A'; oto(); d.mod = 'M';
-  new ResizeObserver(() => guncelle()).observe($('poz-canvas'));
-  guncelle();
-}
-
-// WebGL olmadan lens sahnesi: aynı sokak fotoğrafı derinlik haritasıyla küçük dörtgenlere bölünüp
-// yeni kamera konumundan yeniden yansıtılır; model ve bisikletli kendi uzaklıklarında çizilir.
 class LensKamera2B {
   constructor(canvas, hazir){
     this.canvas = canvas; this.g = canvas.getContext('2d');
@@ -942,97 +546,8 @@ function bulanikCiz(g, kaynak, x, y, w, h, r){
   const tg = t.getContext('2d'); tg.clearRect(0, 0, t.width, t.height); tg.drawImage(kaynak, 0, 0, t.width, t.height);
   g.imageSmoothingEnabled = true; g.drawImage(t, x, y, w, h);
 }
-// ── 2. Lens ve mesafe ────────────────────────────────────────
-function lensBolumu(){
-  let cam;
-  try{ if(!webglVar()) throw new Error('webgl2 yok'); cam = new SanalKamera($('lens-canvas'), () => fotoSahneKur(() => guncelle('boyut'))); }
-  catch(e){ console.warn('Lens 2B görünümde', e); cam = new LensKamera2B($('lens-canvas'), () => guncelle('boyut')); $('lens-canvas').insertAdjacentHTML('afterend', '<p class="lab-basit-not" title="Gizlemek için dokunun">Basit görünüm: bu tarayıcıda WebGL kapalı, perspektif ve netlik yaklaşık.</p>'); }
-  const ODAK = [16, 24, 35, 50, 85, 135, 200];
-  const d = { F: 50, D: 5, n: 1, sabit: true, oran: 5 / 50 };
-  const Fmin = 16, Fmax = 200, Dmin = 0.8, Dmax = 25;
-  // kameranın gidebileceği en uzak nokta: fotoğrafın kapsadığı alanın dışına çıkmasın
-  const dSinir = F => Math.min(Dmax, 2.8 + 1.6 * 2 * F / SENSOR_H);
-  const logS = (v, a, b) => Math.round(Math.log(v / a) / Math.log(b / a) * 1000);
-  const logV = (s, a, b) => a * Math.pow(b / a, s / 1000);
-  let bekle = 0;
-  function guncelle(kaynak){
-    if(d.sabit){
-      if(kaynak === 'F') d.D = Math.min(Dmax, Math.max(Dmin, d.F * d.oran));
-      else if(kaynak === 'D') d.F = Math.min(Fmax, Math.max(Fmin, d.D / d.oran));
-    }
-    d.D = Math.min(d.D, dSinir(d.F));
-    if(kaynak !== 'oran' && !d.sabit) d.oran = d.D / d.F;
-    $('lens-f').value = logS(d.F, Fmin, Fmax); $('lens-d').value = logS(d.D, Dmin, Dmax); $('lens-n').value = d.n;
-    $('lens-f-v').textContent = Math.round(d.F) + ' mm';
-    $('lens-d-v').textContent = metre(d.D);
-    $('lens-n-v').textContent = fStr(DIYAFRAM[d.n]);
-    $('lens-sabit').setAttribute('aria-checked', d.sabit);
-    document.querySelectorAll('[data-odak]').forEach(b => b.setAttribute('aria-pressed', Math.abs(+b.dataset.odak - d.F) < 0.6));
-    const N = DIYAFRAM[d.n], dof = alanDerinligi(d.F, N, d.D);
-    const yatay = 2 * Math.atan(SENSOR_W / (2 * d.F)) * 180 / Math.PI;
-    $('lens-aci').textContent = tr(yatay, 0) + '°';
-    $('lens-yakin').textContent = metre(dof.yakin);
-    $('lens-uzak').textContent = metre(dof.uzak);
-    $('lens-toplam').textContent = isFinite(dof.toplam) ? metre(dof.toplam) : 'sonsuza kadar';
-    sema(dof, yatay);
-    lensNot(dof, yatay);
-    cancelAnimationFrame(bekle);
-    bekle = requestAnimationFrame(() => {
-      Object.assign(cam.p, { F: d.F, N, t: 1/500, iso: 100, isik: 'gunes', tripod: true, otomatikPoz: true, bisikletX: cam.s.bisiklet.userData.x });
-      cam.p.kamPos.set(0, 1.6, d.D); cam.p.hedef.set(0, 1.6, d.D - 10);
-      cam.ciz();
-    });
-  }
-  function lensNot(dof, yatay){
-    const F = d.F;
-    let t = F <= 24 ? `${Math.round(F)} mm geniş açı: ${tr(yatay, 0)}° genişliğinde bir sahne görür. Arkadaki lambalar ve binalar küçülüp uzaklaşır, aralarındaki mesafe olduğundan büyük görünür. Yakından çekerseniz yüz ve beden orantısızlaşır.`
-      : F <= 60 ? `${Math.round(F)} mm, insan gözünün gördüğüne yakın bir perspektif verir. Model ile arka plan arasındaki oran doğal görünür.`
-      : `${Math.round(F)} mm tele: yalnızca ${tr(yatay, 0)}°'lik dar bir dilimi görür. Arka plan büyür ve modele yaklaşır; lambalar art arda bindirilmiş gibi sıkışır.`;
-    t += d.sabit ? ' "Konuyu aynı boyda tut" açık: model kadrajda aynı büyüklükte kalıyor, değişen yalnızca arka planın ölçeği. Sıkışma etkisini böyle görürsünüz.' : '';
-    $('lens-not').textContent = t;
-    $('lens-not-dof').textContent = isFinite(dof.uzak)
-      ? `${fStr(DIYAFRAM[d.n])} ile ${metre(d.D)} uzaklıktaki modele odaklandığınızda ${metre(dof.yakin)} ile ${metre(dof.uzak)} arası net. Yaklaştıkça ya da odak uzaklığı arttıkça bu aralık daralır.`
-      : `${fStr(DIYAFRAM[d.n])} ile ${metre(d.D)} uzaklığa odaklandığınızda ${metre(dof.yakin)} ötesindeki her şey net: hiperfokal mesafeyi (${metre(dof.H)}) geçtiniz.`;
-  }
-  // kuşbakışı şema: kamera, görüş açısı, model, net alan, lambalar
-  function sema(dof, yatay){
-    const svg = $('lens-sema'), W = 360, H = 520, alt = H - 34, ust = 40;
-    const Dust = 90, y = m => alt - (Math.log(1 + m) / Math.log(1 + Dust)) * (alt - ust);
-    const yari = Math.tan(yatay * Math.PI / 360);
-    const kx = W / 2;
-    let s = '';
-    // net alan bandı
-    const yy = y(dof.yakin), yu = isFinite(dof.uzak) ? y(Math.min(dof.uzak, Dust)) : ust - 10;
-    s += `<rect x="0" y="${yu}" width="${W}" height="${Math.max(2, yy - yu)}" fill="var(--yellow)" opacity=".16"/>`;
-    // görüş açısı kaması
-    const aci = Math.atan(yari), L = 1000;
-    s += `<path d="M${kx},${alt} L${kx - Math.sin(aci) * L},${alt - Math.cos(aci) * L} L${kx + Math.sin(aci) * L},${alt - Math.cos(aci) * L} Z" fill="var(--light)" opacity=".07"/>`;
-    // uzaklık ölçeği
-    [1, 2, 5, 10, 20, 50].forEach(m => { s += `<text x="8" y="${y(m) + 4}" font-size="11" fill="var(--light-soft)">${m} m</text><rect x="44" y="${y(m)}" width="${W - 52}" height="1" fill="var(--light-soft)" opacity=".18"/>`; });
-    // lambalar (modelin arkasında 8 m arayla) — kamerayla model arasındaki uzaklığa eklenir
-    for(let z = -2; z > -90; z -= 8){ const m = d.D - z; if(m > 0.3 && m < Dust) s += `<circle cx="${kx - 46}" cy="${y(m)}" r="3" fill="var(--light-soft)"/><circle cx="${kx + 46}" cy="${y(m)}" r="3" fill="var(--light-soft)"/>`; }
-    // model
-    s += `<circle cx="${kx}" cy="${y(d.D)}" r="7" fill="var(--yellow)"/><text x="${kx + 12}" y="${y(d.D) - 8}" font-size="12" font-weight="700" fill="var(--light)">Model</text>`;
-    // kamera
-    s += `<rect x="${kx - 14}" y="${alt}" width="28" height="16" rx="3" fill="var(--light)"/><circle cx="${kx}" cy="${alt + 8}" r="5" fill="var(--ground)"/>`;
-    s += `<text x="${W - 8}" y="${(yy + yu) / 2 + 4}" font-size="11" text-anchor="end" fill="var(--yellow)">net alan</text>`;
-    svg.innerHTML = s;
-  }
-  $('lens-f').min = 0; $('lens-f').max = 1000; $('lens-d').min = 0; $('lens-d').max = 1000; $('lens-n').max = DIYAFRAM.length - 1;
-  $('lens-f').addEventListener('input', e => { d.F = logV(+e.target.value, Fmin, Fmax); guncelle('F'); });
-  $('lens-d').addEventListener('input', e => { d.D = logV(+e.target.value, Dmin, Dmax); guncelle('D'); });
-  $('lens-n').addEventListener('input', e => { d.n = +e.target.value; guncelle('n'); });
-  document.querySelectorAll('[data-odak]').forEach(b => b.addEventListener('click', () => { d.F = +b.dataset.odak; guncelle('F'); }));
-  $('lens-sabit').addEventListener('click', () => { d.sabit = !d.sabit; if(d.sabit) d.oran = d.D / d.F; guncelle('oran'); });
-  new ResizeObserver(() => guncelle('boyut')).observe($('lens-canvas'));
-  guncelle('ilk');
-}
-
+// ── Dışa açılanlar: Atölye'deki "Alan derinliği ve kamera" bölümünün fotoğraf görünümleri ──
+// Fotoğraf: Alsancak'ta bir sokak, 50 mm, model 5 m'de (gerçek alan derinliği, bisikletlinin hareketi, titreme, gren).
+// 3B sokak: aynı sokaktan kurulan üç boyutlu sahne (odak uzaklığı ve mesafeyle perspektif, alan derinliği).
 document.addEventListener('click', e => { const n = e.target.closest('.lab-basit-not'); if(n) n.remove(); });
-let basladi = false;
-export function baslat(){
-  if(basladi) return; basladi = true;
-  try{ pozlamaBolumu(); }catch(e){ console.error(e); }
-  const lensYok = () => { const f = $('lens-canvas') && $('lens-canvas').closest('.lab-view'); if(f) f.innerHTML = '<p class="empty-note">Bu bölümün üç boyutlu sahnesi bu tarayıcıda açılamadı, çünkü WebGL kapalı. iPhone\'da Kilitleme Modu açıksa Safari WebGL\'i kapatır; bilgisayarda donanım hızlandırmasının açık olduğundan emin olun.</p>'; };
-  try{ lensBolumu(); }catch(e){ console.error(e); lensYok(); }
-}
+export { webglVar, FotoKamera, FotoKamera2B, SanalKamera, LensKamera2B, fotoSahneKur, FOTO_ISIK, SENSOR_W, SENSOR_H, BISIKLET_HIZ };

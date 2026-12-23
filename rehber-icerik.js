@@ -18,7 +18,7 @@ export const KATEGORILER = [
 export const KONULAR = [
   // ── POZLAMA ────────────────────────────────────────────────
   {
-    slug: 'pozlama-ucgeni', kategori: 'pozlama', sure: 9, atolye: 'lab-poz',
+    slug: 'pozlama-ucgeni', kategori: 'pozlama', sure: 9, atolye: 'lab-kamera',
     baslik: 'Pozlama üçgeni',
     ozet: 'Diyafram, enstantane ve ISO birlikte fotoğrafın ne kadar ışık alacağını belirler. Her biri bu ışığın yanında fotoğrafa kendi izini de bırakır.',
     bolumler: [
@@ -74,7 +74,7 @@ export const KONULAR = [
     terimler: ['orta-gri', 'matris-olcum', 'merkez-agirlikli', 'nokta-olcum', 'gelen-isik', 'ae-l', 'kontr-jur', 'gri-kart']
   },
   {
-    slug: 'histogram', kategori: 'pozlama', sure: 8, atolye: 'lab-poz',
+    slug: 'histogram', kategori: 'pozlama', sure: 8, atolye: 'lab-kamera',
     baslik: 'Histogram ve dinamik aralık',
     ozet: 'Ekran yalan söyleyebilir, histogram söylemez. Tonların dağılımını okumayı ve sahnenin sensöre sığıp sığmadığını anlamayı öğrenin.',
     bolumler: [
@@ -188,7 +188,7 @@ export const KONULAR = [
   },
   // ── LENS, ODAK VE SENSÖR ──────────────────────────────────
   {
-    slug: 'alan-derinligi', kategori: 'lens', sure: 9, atolye: 'lab-lens',
+    slug: 'alan-derinligi', kategori: 'lens', sure: 9, atolye: 'lab-kamera',
     baslik: 'Alan derinliği ve hiperfokal mesafe',
     ozet: 'Netlik bir düzlemdir; “net görünen” alan ise bir anlaşmadır. Alan derinliğini belirleyen dört etkeni ve hiperfokal mesafeyi öğrenin.',
     bolumler: [
@@ -210,7 +210,7 @@ export const KONULAR = [
     terimler: ['alan-derinligi', 'bulaniklik-dairesi', 'hiperfokal', 'bolge-odaklama', 'bokeh', 'makro']
   },
   {
-    slug: 'lensler', kategori: 'lens', sure: 8, atolye: 'lab-lens',
+    slug: 'lensler', kategori: 'lens', sure: 8, atolye: 'lab-kamera',
     baslik: 'Lensler ve odak uzaklığı',
     ozet: 'Odak uzaklığı ne kadar geniş gördüğünüzü, konuya uzaklığınız ise perspektifi belirler. Lens türlerini ve “sıkışma” denilen etkinin gerçekte ne olduğunu öğrenin.',
     bolumler: [
@@ -374,14 +374,14 @@ export const KONULAR = [
 <li><b>Göz, en parlak ve en kontrastlı noktaya gider:</b> Kadrajın kenarındaki parlak bir alan, dikkati konudan çalar.</li>
 <li><b>Bakış yönü:</b> Bir insanın ya da hareketin önünde boşluk bırakmak, kareyi nefes alır kılar.</li>
 </ul>` },
-      { b: 'Derinlik ve katmanlar', h: `<p>Fotoğraf iki boyutludur; derinlik hissini katmanlar yaratır. Ön plan, orta plan ve arka planda birer öğe yerleştirin. Geniş açı ile ön plandaki bir nesneye yaklaşmak, derinliği abartır. Sis, pus ve havanın mavileştirdiği uzak dağlar (atmosferik perspektif) katmanları birbirinden ayırır.</p>` },
-      { b: 'Sadelik ve negatif alan', h: `<p>Kadraja neyin girdiği kadar neyin girmediği de önemlidir. Konuya katkısı olmayan her öğe onunla yarışır. Negatif alan, yani konunun etrafındaki boş alan, yalnızlık, sessizlik ya da ölçek duygusu yaratır. Çekmeden önce kadrajın dört kenarını dolaşın: Kenara takılan bir dal, yarım kalmış bir insan, ufukta eğik bir direk var mı?</p>
+      { b: 'Derinlik ve katmanlar', h: `<p>Fotoğraf iki boyutludur; derinlik hissini katmanlar yaratır. Ön plan, orta plan ve arka planda birer öge yerleştirin. Geniş açı ile ön plandaki bir nesneye yaklaşmak, derinliği abartır. Sis, pus ve havanın mavileştirdiği uzak dağlar (atmosferik perspektif) katmanları birbirinden ayırır.</p>` },
+      { b: 'Sadelik ve negatif alan', h: `<p>Kadraja neyin girdiği kadar neyin girmediği de önemlidir. Konuya katkısı olmayan her öge onunla yarışır. Negatif alan, yani konunun etrafındaki boş alan, yalnızlık, sessizlik ya da ölçek duygusu yaratır. Çekmeden önce kadrajın dört kenarını dolaşın: Kenara takılan bir dal, yarım kalmış bir insan, ufukta eğik bir direk var mı?</p>
 <p>Sokak fotoğrafında sık kullanılan bir yöntem, önce iyi bir “sahne” (ışık, arka plan, çizgiler) bulmak ve doğru insanın o sahneye girmesini beklemektir.</p>` }
     ],
     terimler: ['ucler-kurali', 'altin-oran', 'onculu-cizgi', 'cerceve-icinde-cerceve', 'figur-zemin', 'negatif-alan', 'simetri', 'atmosferik-perspektif']
   },
   {
-    slug: 'hareket', kategori: 'anlatim', sure: 7, atolye: 'lab-poz',
+    slug: 'hareket', kategori: 'anlatim', sure: 7, atolye: 'lab-kamera',
     baslik: 'Hareket: dondurmak ve kaydetmek',
     ozet: 'Enstantane, zamanın ne kadarını tek bir kareye sığdıracağınıza karar verir. Hareketi dondurma, izleme ve uzun pozlama tekniklerini öğrenin.',
     bolumler: [
@@ -489,7 +489,7 @@ export const SOZLUK = [
   { id: 'canlilik', tr: 'Canlılık', en: 'Vibrance', tanim: 'Az doygun renkleri daha fazla, zaten doygun renkleri ve ten tonlarını daha az etkileyen doygunluk ayarı.', konu: 'duzenleme' },
   { id: 'capraz-islem', tr: 'Çapraz işlem', en: 'Cross processing', tanim: 'Bir filmi kendi süreci yerine başka bir süreçte banyo etmek; çoğunlukla slayt filmi C-41\'de.', konu: 'film' },
   { id: 'cekme', tr: 'Çekme', en: 'Pull processing', tanim: 'Filmi daha düşük bir duyarlılıkta pozlayıp banyo süresini kısaltmak; kontrastı düşürür.', konu: 'film' },
-  { id: 'cerceve-icinde-cerceve', tr: 'Çerçeve içinde çerçeve', en: 'Frame within a frame', tanim: 'Kapı, pencere, kemer gibi öğelerle konuyu kadraj içinde ikinci kez çerçevelemek.', konu: 'kompozisyon' },
+  { id: 'cerceve-icinde-cerceve', tr: 'Çerçeve içinde çerçeve', en: 'Frame within a frame', tanim: 'Kapı, pencere, kemer gibi ögelerle konuyu kadraj içinde ikinci kez çerçevelemek.', konu: 'kompozisyon' },
   { id: 'cto-ctb', tr: 'CTO / CTB jelatini', en: 'Color temperature orange / blue gel', tanim: 'Flaşın ya da lambanın rengini sıcağa (CTO) ya da soğuğa (CTB) çeviren renkli filtre.', konu: 'beyaz-dengesi' },
   { id: 'din', tr: 'DIN', en: 'DIN', tanim: 'Film duyarlılığının logaritmik Alman ölçeği; her 3 derece bir duraktır (ISO 100 = 21°).', konu: 'film' },
   { id: 'display-p3', tr: 'Display P3', en: 'Display P3', tanim: 'Apple cihazlarında ve birçok yeni ekranda kullanılan, sRGB\'den geniş renk uzayı.', konu: 'renk-yonetimi' },
@@ -563,14 +563,14 @@ export const SOZLUK = [
   { id: 'nokta-olcum', tr: 'Nokta ölçüm', en: 'Spot metering', tanim: 'Karenin yalnızca %1–5\'lik küçük bir bölümünü ölçen mod.', konu: 'isik-olcumu' },
   { id: 'odak-istifleme', tr: 'Odak istifleme', en: 'Focus stacking', tanim: 'Farklı uzaklıklara odaklanmış kareleri birleştirerek alan derinliğini artırma.', konu: 'odaklama' },
   { id: 'odak-uzakligi', tr: 'Odak uzaklığı', en: 'Focal length', tanim: 'Objektif sonsuza odaklıyken optik merkezinden sensöre olan uzaklık (mm); görüş açısını belirler.', konu: 'lensler' },
-  { id: 'onculu-cizgi', tr: 'Öncü çizgiler', en: 'Leading lines', tanim: 'Gözü konuya ya da kadrajın derinliğine taşıyan çizgisel öğeler.', konu: 'kompozisyon' },
+  { id: 'onculu-cizgi', tr: 'Öncü çizgiler', en: 'Leading lines', tanim: 'Gözü konuya ya da kadrajın derinliğine taşıyan çizgisel ögeler.', konu: 'kompozisyon' },
   { id: 'orta-format', tr: 'Orta format', en: 'Medium format', tanim: 'Tam kareden büyük film ya da sensör formatı.', konu: 'sensor' },
   { id: 'orta-gri', tr: 'Orta gri', en: 'Middle grey (18%)', tanim: 'Işığın yaklaşık %18\'ini yansıtan ton; ışık ölçerlerin her şeyi göstermeye çalıştığı referans.', konu: 'isik-olcumu' },
   { id: 'panning', tr: 'Kaydırma', en: 'Panning', tanim: 'Hareketli konuyu makineyle izleyerek görece uzun enstantaneyle çekmek; konu net, arka plan akar.', konu: 'hareket' },
   { id: 'parasoley', tr: 'Parasoley', en: 'Lens hood', tanim: 'Objektifin önüne takılan, yan ışığı keserek parlamayı azaltan siper.', konu: 'lensler' },
   { id: 'patlama', tr: 'Patlama', en: 'Clipping, blown highlights', tanim: 'Tonların saf beyaza (ya da saf siyaha) dayanıp ayrıntının kaybolması.', konu: 'histogram' },
   { id: 'perspektif', tr: 'Perspektif', en: 'Perspective', tanim: 'Nesnelerin uzaklığa göre görünen boyut ilişkisi; yalnızca kameranın konuma uzaklığı belirler.', konu: 'lensler' },
-  { id: 'piksel', tr: 'Piksel', en: 'Pixel', tanim: 'Dijital görüntünün en küçük öğesi. Sensördeki karşılığı fotosittir.', konu: 'sensor' },
+  { id: 'piksel', tr: 'Piksel', en: 'Pixel', tanim: 'Dijital görüntünün en küçük ögesi. Sensördeki karşılığı fotosittir.', konu: 'sensor' },
   { id: 'png', tr: 'PNG', en: 'PNG', tanim: 'Kayıpsız, saydamlık destekli görüntü biçimi; grafikler için.', konu: 'dosya-formatlari' },
   { id: 'pozlama-degeri', tr: 'Pozlama değeri', en: 'Exposure value (EV)', tanim: 'Diyafram ve enstantane birleşimini tek sayıyla ifade eden ölçü; her EV bir duraktır.', konu: 'pozlama-ucgeni' },
   { id: 'pozlama-indeksi', tr: 'Pozlama indeksi', en: 'Exposure index (EI)', tanim: 'Bir filmin, kutusundaki ISO\'dan farklı olarak çekildiği duyarlılık değeri.', konu: 'film' },
@@ -633,5 +633,5 @@ export const SOZLUK = [
   { id: 'ana-isik', tr: 'Ana ışık', en: 'Key light', tanim: 'Bir ışık düzenindeki baskın, yönü belirleyen kaynak. Gölgeleri açan ikinci ışığa dolgu ışığı denir.', konu: 'isik' },
   { id: 'negatif', tr: 'Negatif', en: 'Negative', tanim: 'Tonların ters kaydedildiği banyo edilmiş film; açık yerler koyu, koyu yerler açıktır.', konu: 'film' },
   { id: 'kontrast-filtresi', tr: 'Renk filtresi (siyah-beyaz için)', en: 'Contrast filter', tanim: 'Siyah-beyaz çekimde sarı, turuncu, kırmızı filtrelerle gökyüzünü koyulaştırıp tonları ayırmak.', konu: 'film' },
-  { id: 'agirlik', tr: 'Görsel ağırlık', en: 'Visual weight', tanim: 'Bir öğenin büyüklüğü, parlaklığı, rengi ve konumu nedeniyle dikkati ne kadar çektiği.', konu: 'kompozisyon' }
+  { id: 'agirlik', tr: 'Görsel ağırlık', en: 'Visual weight', tanim: 'Bir ögenin büyüklüğü, parlaklığı, rengi ve konumu nedeniyle dikkati ne kadar çektiği.', konu: 'kompozisyon' }
 ].sort((a, b) => a.tr.localeCompare(b.tr, 'tr'));

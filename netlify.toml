@@ -4,30 +4,10 @@
 
 [build]
   publish = "."
-  command = "node araclar/paylasim.mjs"
+  # İkinci adım, siteyle birlikte yayımlanmaması gereken iç dosyaları yayın kopyasından çıkarır (depoda kalırlar)
+  command = "node araclar/paylasim.mjs && rm -rf araclar src node_modules *.md wrangler.jsonc .assetsignore"
 
 [build.environment]
   NODE_VERSION = "20"
 
-# Yazı tipleri ve küçük görseller uzun süre önbellekte kalabilir
-[[headers]]
-  for = "/fonts/*"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
-
-[[headers]]
-  for = "/images/*"
-  [headers.values]
-    Cache-Control = "public, max-age=2592000"
-
-# İçerik dosyaları panelden değişebildiği için her seferinde kontrol edilir
-[[headers]]
-  for = "/content/*"
-  [headers.values]
-    Cache-Control = "public, max-age=0, must-revalidate"
-
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "strict-origin-when-cross-origin"
+# Önbellek ve güvenlik başlıkları _headers dosyasında
