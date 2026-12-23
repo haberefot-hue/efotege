@@ -2,116 +2,164 @@
   "gruplar": [
     {
       "baslik": "Eğitimler",
-      "giris": "Dönem başında temel ve karanlık oda fotoğrafçılığı eğitimleri veririz.",
+      "giris": "Her güz dönemi başında yeni üyelerimize temel fotoğrafçılık eğitimi veriyoruz; yıl içinde düzenleme ve karanlık oda eğitimleriyle devam ediyoruz.",
       "ogeler": [
         {
           "etiket": "Başlangıç",
-          "baslik": "Temel Fotoğrafçılık",
-          "aciklama": "[Pozlama üçgeni, kompozisyon, ışık okuma — eğitim süresi ve içerik notu.]"
+          "baslik": "Temel Fotoğrafçılık Eğitimleri",
+          "tarih": "Her yıl ekim",
+          "aciklama": "Üç gün süren eğitimler Prof. Dr. Yusuf Vardar Kültür Merkezinde (MÖTBE) yapılır. Yeni üyelerin en az iki güne katılması gerekir; bu eğitimi daha önce almış üyeler muaftır.",
+          "gorsel": "/images/etkinlikler/temel-egitim.webp",
+          "baglanti": "https://www.instagram.com/p/DeW4nc9IYg7/"
+        },
+        {
+          "etiket": "Dijital",
+          "baslik": "Lightroom’a Giriş",
+          "tarih": "27 Kasım 2026",
+          "aciklama": "Lightroom’un temel özelliklerini öğrendiğimiz giriş eğitimi: ışık ve renk düzenlemesi, kırpma. Daha önce Lightroom kullanmamış ya da bilgisini tazelemek isteyen üyelerimize açıktır.",
+          "gorsel": "/images/etkinlikler/lightroom.webp",
+          "baglanti": "https://www.instagram.com/p/DgFVBhpoSPA/"
         },
         {
           "etiket": "Analog",
           "baslik": "Karanlık Oda",
-          "aciklama": "[Film banyosu, kontakt baskı ve agrandizör kullanımı.]"
-        },
-        {
-          "etiket": "Dijital",
-          "baslik": "Dijital Düzenleme",
-          "aciklama": "[Lightroom / Snapseed ile temel düzenleme ve arşivleme.]"
-        },
-        {
-          "etiket": "İleri",
-          "baslik": "Portfolyo ve Proje Geliştirme",
-          "aciklama": "[Seri üretme, seçki yapma ve proje metni yazma.]"
+          "aciklama": "Film banyosu ve baskıyı topluluğun karanlık odasında öğreniyoruz. Her banyo ve baskı oturumunda bir eğitmen yanınızdadır."
         }
       ]
     },
     {
       "baslik": "Atölyeler",
-      "giris": "Eğitimlerden daha kısa, tek bir tekniğe ya da konuya odaklanan uygulamalı atölyeler düzenleriz.",
+      "giris": "Eğitimlerden daha kısa, tek bir tekniğe odaklanan uygulamalı çalışmalar düzenliyoruz.",
       "ogeler": [
         {
-          "etiket": "Alternatif Baskı",
-          "baslik": "Siyanotip Atölyesi",
-          "aciklama": "[Güneş ışığıyla baskı; malzeme, süre ve katılım notu.]"
+          "etiket": "Stüdyo",
+          "baslik": "Stüdyo Atölyeleri",
+          "tarih": "Aralık 2025",
+          "aciklama": "Stüdyoda ışık kurarak portre ve ürün fotoğrafçılığı üzerine çalıştığımız atölyeler.",
+          "gorsel": "/images/etkinlikler/studyo.webp",
+          "baglanti": "https://www.instagram.com/p/DSVRp0-CM-k/"
         },
         {
-          "etiket": "Analog",
-          "baslik": "İğne Deliği Kamera",
-          "aciklama": "[Kendi pinhole kameranı yap ve çek.]"
+          "etiket": "Kampüs",
+          "baslik": "Fotohunt ve Uzun Pozlama",
+          "tarih": "Kasım 2025 · Kasım 2026",
+          "aciklama": "Kampüste verilen görevlerle fotoğraf avına çıkıyoruz. Son Fotohunt’ın ardından hava kararınca uzun pozlama ve ışıkla çizim denedik. Üyelerimize özeldir.",
+          "gorsel": "/images/etkinlikler/fotohunt.webp",
+          "baglanti": "https://www.instagram.com/p/DgLUI5tiGFI/"
         },
         {
-          "etiket": "Işık",
-          "baslik": "Portre ve Işık Kurulumu",
-          "aciklama": "[Doğal ve yapay ışıkla portre çekimi.]"
+          "etiket": "Sony iş birliği",
+          "baslik": "Sony ile Fotoğraf Atölyesi",
+          "tarih": "24 Nisan 2026",
+          "aciklama": "Sony’nin güncel ekipmanlarını tanıdığımız, stantta ürünleri denediğimiz, sunum ve uygulamadan oluşan atölye. Topluluklar Seminer Merkezinde yapıldı.",
+          "gorsel": "/images/etkinlikler/sony.webp",
+          "baglanti": "https://www.instagram.com/p/DXg0XzQCJ9Z/"
         },
         {
-          "etiket": "Yayın",
-          "baslik": "Fanzin ve Fotokitap",
-          "aciklama": "[Seçki, sıralama ve el yapımı fanzin hazırlama.]"
+          "etiket": "Çevrim içi",
+          "baslik": "#sizdengelenler",
+          "tarih": "Dönem boyunca",
+          "aciklama": "Her seferinde bir tema belirliyoruz (doku, mimari, monokrom gibi). Temaya uygun fotoğraflarınızı sergi.efot@gmail.com adresine gönderiyorsunuz; seçilenleri Instagram’da paylaşıyoruz.",
+          "gorsel": "/images/etkinlikler/sizden-gelenler.webp",
+          "baglanti": "https://www.instagram.com/p/DU0q0U9COm4/"
         }
       ]
     },
     {
       "baslik": "Geziler",
-      "giris": "Fotoğraf çekmek bahane, birlikte gezmek asıl amaç olduğu geziler düzenleriz.",
+      "giris": "Her dönem birkaç fotoğraf gezisi düzenliyoruz. Teknik gezilerimiz üyelerimize özeldir.",
       "ogeler": [
         {
-          "etiket": "Şehir İçi",
-          "baslik": "İzmir Foto Yürüyüşleri",
-          "aciklama": "[Kemeraltı, Kordon, Alsancak gibi rotalarda sokak fotoğrafı yürüyüşleri.]"
+          "etiket": "Antik kent",
+          "baslik": "Afrodisias, Hierapolis ve Pamukkale",
+          "tarih": "Aralık 2026",
+          "aciklama": "İki otobüs ve yüz kişiyle çıktığımız, antik kentlerden travertenlere uzanan gezi.",
+          "gorsel": "/images/etkinlikler/afrodisias.webp",
+          "baglanti": "https://www.instagram.com/p/Dgk8yUzCnPt/"
         },
         {
           "etiket": "Günübirlik",
-          "baslik": "Yakın Çevre Gezileri",
-          "aciklama": "[Şirince, Urla, Foça gibi yakın rotalar.]"
+          "baslik": "Selçuk: Efes ve Şirince",
+          "tarih": "Ekim 2025 · Ekim 2026",
+          "aciklama": "Efes Antik Kenti’nin sokaklarından Şirince’nin manzarasına uzanan günübirlik gezi.",
+          "gorsel": "/images/etkinlikler/selcuk.webp",
+          "baglanti": "https://www.instagram.com/p/De6_diSorlO/"
         },
         {
-          "etiket": "Kamp",
-          "baslik": "Hafta Sonu Kampları",
-          "aciklama": "[Doğa ve gece fotoğrafçılığı odaklı kamp gezileri.]"
+          "etiket": "Hafta sonu",
+          "baslik": "Bodrum",
+          "tarih": "Nisan 2026",
+          "aciklama": "Bodrum’un sokaklarında ve kıyısında geçen, gün batımıyla biten iki günlük gezi.",
+          "gorsel": "/images/etkinlikler/bodrum.webp",
+          "baglanti": "https://www.instagram.com/p/DYSB4GxCOyd/"
+        },
+        {
+          "etiket": "Günübirlik",
+          "baslik": "Kula",
+          "tarih": "Bahar 2026",
+          "aciklama": "Kula’nın peribacaları ve tarihî sokakları; arada bastıran doluyla unutulmaz bir gün.",
+          "gorsel": "/images/etkinlikler/kula.webp",
+          "baglanti": "https://www.instagram.com/p/DX62MjGiIoE/"
+        },
+        {
+          "etiket": "Şehir",
+          "baslik": "Ankara",
+          "tarih": "Aralık 2025",
+          "aciklama": "Dönemin son gezisi: Anıtkabir’den başkentin tarihî sokaklarına, buz gibi bir gün.",
+          "gorsel": "/images/etkinlikler/ankara.webp",
+          "baglanti": "https://www.instagram.com/p/DS76P3SCN9m/"
         }
       ]
     },
     {
       "baslik": "Sergiler",
-      "giris": "Ürettiklerimizi zaman zaman kampüs içinde ve dışında sergileriz.",
+      "giris": "Her dönem üyelerimizin fotoğraflarından bir sergi açıyoruz. Geçmiş sergilerin tamamı Arşiv’de.",
       "ogeler": [
         {
-          "etiket": "Yıllık",
-          "baslik": "Dönem Sonu Sergisi",
-          "aciklama": "[Üyelerin dönem boyunca ürettiği işlerden seçki.]"
+          "etiket": "Yıl sonu sergisi",
+          "baslik": "Sokak",
+          "tarih": "Nisan–Haziran 2026",
+          "aciklama": "Yılın son sergisi 28 Nisan’da açıldı; sınav döneminde 12 Haziran’a kadar kütüphanede de sergilendi.",
+          "gorsel": "/images/etkinlikler/sokak.webp",
+          "baglanti": "https://www.instagram.com/p/DZC8IspiLXS/"
         },
         {
-          "etiket": "Tematik",
-          "baslik": "Tema Sergileri",
-          "aciklama": "[Belirli bir konu etrafında hazırlanan küratöryel sergiler.]"
+          "etiket": "Dönem sergisi",
+          "baslik": "Kusur",
+          "tarih": "19–26 Aralık 2025",
+          "aciklama": "SKS Sergi Alanında açtığımız güz dönemi sergisi.",
+          "gorsel": "/images/etkinlikler/kusur.webp",
+          "baglanti": "https://www.instagram.com/p/DSp57WsiIyl/"
         },
         {
-          "etiket": "Ortak",
-          "baslik": "Ortak Sergiler",
-          "aciklama": "[Diğer üniversite toplulukları ile birlikte düzenlenen sergiler.]"
+          "etiket": "Ortak sergi",
+          "baslik": "Körfez",
+          "tarih": "25–26 Nisan 2026",
+          "aciklama": "Ege Üniversitesi Su Altı Topluluğunun Ahtapotun Sekiz Sorusu konferansı eşliğinde MÖTBE Kültür Merkezinde açtığımız sergi.",
+          "gorsel": "/images/etkinlikler/korfez.webp",
+          "baglanti": "https://www.instagram.com/p/DXZqV-6CAey/"
         }
       ]
     },
     {
       "baslik": "Buluşmalar",
-      "giris": "Her hafta bir araya gelir, fotoğraf konuşur ve film yıkarız.",
+      "giris": "Dönem başında stantta tanışır, yıl boyunca birlikte çekip birlikte üretiriz.",
       "ogeler": [
         {
-          "etiket": "Haftalık",
-          "baslik": "Fotoğraf Okumaları",
-          "aciklama": "[Üyelerin işlerini birlikte değerlendirdiğimiz buluşmalar.]"
+          "etiket": "Her güz",
+          "baslik": "Stant Haftası ve Üye Alımı",
+          "tarih": "Eylül",
+          "aciklama": "Dönem başında kampüste stant açıyor, ardından yeni üyeleri topluluk odamızda karşılıyoruz.",
+          "gorsel": "/images/etkinlikler/stant.webp",
+          "baglanti": "https://www.instagram.com/p/Dd1DDqgoUDw/"
         },
         {
-          "etiket": "Söyleşi",
-          "baslik": "Konuk Fotoğrafçılar",
-          "aciklama": "[Davet ettiğimiz fotoğrafçılarla söyleşi ve portfolyo sunumları.]"
-        },
-        {
-          "etiket": "Gösterim",
-          "baslik": "Film ve Belgesel Gösterimleri",
-          "aciklama": "[Fotoğraf ve sinema üzerine gösterim ve sohbet akşamları.]"
+          "etiket": "Her güz",
+          "baslik": "Tanışma Etkinliği",
+          "tarih": "Ekim",
+          "aciklama": "Eğitimlerden önce yeni ve eski üyelerin kampüste bir araya geldiği tanışma buluşması.",
+          "gorsel": "/images/etkinlikler/tanisma.webp",
+          "baglanti": "https://www.instagram.com/p/DeHsj21IfgW/"
         }
       ]
     }
